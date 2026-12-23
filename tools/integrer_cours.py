@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Embed the complete history (mises_a_jour/historique_complet.json) in the standalone HTML:
+"""Embed the complete history (src/data/mises_a_jour/historique_complet.json) in the standalone HTML:
 the four INSEE series, plus bitcoin (Bitstamp) when the collection has it.
 
 Same transformation as installHistory() in the page: DATA[key] = rows,
 META[key] = the series without its rows, plus the package's retrievedAt.
-No network access, no dependency: run outils/actualiser_cours.py first to collect.
+No network access, no dependency: run src/actualiser_cours.py first to collect.
 """
 import argparse
 import importlib.util
@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-_spec = importlib.util.spec_from_file_location('collector', Path(__file__).with_name('actualiser_cours.py'))
+_spec = importlib.util.spec_from_file_location('collector', ROOT / 'src' / 'actualiser_cours.py')
 collector = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(collector)
 MONTH = re.compile(r'\d{4}-(0[1-9]|1[0-2])')
@@ -66,7 +66,8 @@ def js_literal(value):
             .replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
 
 
-def build(html_path=ROOT / 'Observatoire.html', source=ROOT / 'mises_a_jour' / 'historique_complet.json', check=False):
+def build(html_path=ROOT / 'src' / 'Observatoire.html',
+          source=ROOT / 'src' / 'data' / 'mises_a_jour' / 'historique_complet.json', check=False):
     package = validate(json.loads(Path(source).read_text(encoding='utf-8')))
     data, meta = {}, {}
     for key in series_keys(package):
@@ -84,7 +85,7 @@ def build(html_path=ROOT / 'Observatoire.html', source=ROOT / 'mises_a_jour' / '
         if check:
             if lines[found[0]] != replacement:
                 raise ValueError('Les cours intégrés au HTML ne sont pas ceux de la dernière collecte. '
-                                 'Lancer outils/integrer_cours.py.')
+                                 'Lancer tools/integrer_cours.py.')
         else:
             lines[found[0]] = replacement
     if not check:

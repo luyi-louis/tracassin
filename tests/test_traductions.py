@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('translations',ROOT/'outils/integrer_traductions.py')
+spec=importlib.util.spec_from_file_location('translations',ROOT/'tools/integrer_traductions.py')
 module=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
@@ -17,7 +17,7 @@ class TranslationTests(unittest.TestCase):
 
     def fixture(self,directory):
         for code in ['fr','en']:
-            (directory/f'{code}.json').write_text((ROOT/f'locales/{code}.json').read_text())
+            (directory/f'{code}.json').write_text((ROOT/f'src/locales/{code}.json').read_text())
         return json.loads((directory/'en.json').read_text())
 
     def test_third_language(self):

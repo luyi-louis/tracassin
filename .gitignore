@@ -10,16 +10,19 @@ node_modules/
 .env.*
 !.env.example
 .DS_Store
-checkpoints/
-CHECKPOINT.md
 .agents/
 .codex/
 
 # Intermédiaires de compilation LaTeX
-tex/aux/
+docs/studies/tex/aux/
 
-# Scripts jetables (règle globale de Louis du 2026-10-07)
+# Bac à sable : scripts, journal et lots de travail, hors de git dans un dépôt relié à un distant
+# (règle globale de Louis du 2026-12-23)
+sandbox/
 sandbox-disposable/
+
+# Dossier USB, refait par tools/usb.py
+usb-*/
 
 # Données propriétaires, à toute profondeur (règle globale de Louis du 2026-10-10)
 private/
@@ -30,4 +33,4 @@ empaquetage/dist/
 
 # Pages brutes Bitstamp des collectes du bitcoin : gardées dans l'archive locale, pas versionnées
 # (conditions de redistribution non établies) ; leur empreinte SHA-256 est dans cours-insee.json.
-mises_a_jour/*/source-bitstamp-*.json
+src/data/mises_a_jour/*/source-bitstamp-*.json

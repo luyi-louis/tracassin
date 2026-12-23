@@ -7,7 +7,7 @@ from unittest.mock import patch, MagicMock
 import unittest
 import xml.etree.ElementTree as ET
 
-path = Path(__file__).resolve().parents[1] / 'outils' / 'actualiser_cours.py'
+path = Path(__file__).resolve().parents[1] / 'src' / 'actualiser_cours.py'
 spec = importlib.util.spec_from_file_location('collector', path)
 collector = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(collector)

@@ -1,8 +1,8 @@
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=require('node:assert/strict');
-(async()=>{const browser=await chromium.launch();try{
+(async()=>{const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH});try{
  const p=await browser.newPage({viewport:{width:1440,height:1300}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto(pathToFileURL(path.join(__dirname,'..','Observatoire.html')).href);
+ await p.goto(pathToFileURL(path.join(__dirname,'..','src','Observatoire.html')).href);
  assert.equal(await p.locator('#goldUnit').inputValue(),'ounce');
  const ounce=await p.evaluate(()=>visible[0].price);assert.ok(Math.abs(ounce-609000*31.1034768/1e6)<1e-12);
  const dataBefore=await p.evaluate(()=>JSON.stringify(EARLY_HISTORIES));
@@ -21,7 +21,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=requi
  await p.locator('#price').scrollIntoViewIfNeeded();const r=await p.locator('#price .plot-frame').boundingBox();
  await p.mouse.move(r.x+r.width*.2,r.y+r.height*.2);await p.mouse.down();await p.mouse.move(r.x+r.width*.8,r.y+r.height*.8,{steps:5});await p.mouse.up();after=await domains();
  assert.ok(span(after.price.x)<span(original.price.x));assert.ok(span(after.price.y)<span(original.price.y));assert.deepEqual(after.risk,original.risk);
- await p.locator('#languageSelect').selectOption('en');assert.deepEqual((await domains()).price,after.price);
+ await p.locator('#settingsTab').click();await p.locator('#languageSelect').selectOption('en');await p.locator('#backAnalysis').click();assert.deepEqual((await domains()).price,after.price);
  await p.locator('#zoomReset').click();await p.locator('#scale').selectOption('log');await p.locator('[data-zoom-axis="y"]').click();await wheel('price');after=await domains();assert.ok(after.price.y[0]>0);
  await p.locator('#zoomSync').click();const normalized=await p.evaluate(()=>JSON.stringify(zoomWindows));assert.ok(normalized);after=await domains();assert.ok(after.price.y[0]>0);
  assert.equal(await p.evaluate(()=>JSON.stringify(EARLY_HISTORIES)),dataBefore);

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # ══════════════════════════════════════════════════════════════════════════════
 #  build-observatoire-appimage.sh — Observatoire → une AppImage Linux portable.
-#  version 1.0.0 (2026-11-15)
+#  version 1.1.0 (2026-12-23)
 #
 #  Usage : ./build-observatoire-appimage.sh                 # → dist/Observatoire-v<version>-x86_64.AppImage
 #          ./build-observatoire-appimage.sh --install       # + entrée de menu (sans root)
 #          ./build-observatoire-appimage.sh --uninstall     # retire l'entrée de menu
-#          PRODUCT_VERSION=0.4.0 ./build-observatoire-appimage.sh
+#          PRODUCT_VERSION=0.5.0 ./build-observatoire-appimage.sh
 #          NW_FLAVOR=sdk ./build-observatoire-appimage.sh   # avec DevTools, pour sonder
 #
 #  Livraison : l'AppImage livrable (saveur normal) est aussi COPIÉE dans le
@@ -40,8 +40,8 @@ DIST="${DIST:-$HERE/dist}"
 APPNAME="Observatoire"
 LOWER="observatoire"
 
-# La version du LIVRABLE : écrite ici seulement.
-PRODUCT_VERSION="${PRODUCT_VERSION:-0.3.0}"
+# La version du LIVRABLE : écrite ici seulement. tools/integrer_version.py la recopie dans la page.
+PRODUCT_VERSION="${PRODUCT_VERSION:-0.4.0}"
 FLAVOR="${NW_FLAVOR:-normal}"
 NW_VERSION="v0.113.0"
 
@@ -118,10 +118,12 @@ fetch(){ # nom, url, sha256 attendu (vide = non vérifié)
 
 # ── 0. La page livrée doit être cohérente avec ses sources ───────────────────
 say "Contrôle de la page"
-python3 -B "$ROOT/outils/integrer_cours.py" --check | tail -1 \
-  || die "Observatoire.html n'intègre pas la dernière collecte : lancer python3 outils/integrer_cours.py"
-python3 -B "$ROOT/outils/integrer_traductions.py" --check \
-  || die "traductions non intégrées : lancer python3 outils/integrer_traductions.py"
+python3 -B "$ROOT/tools/integrer_cours.py" --check | tail -1 \
+  || die "Observatoire.html n'intègre pas la dernière collecte : lancer python3 tools/integrer_cours.py"
+python3 -B "$ROOT/tools/integrer_traductions.py" --check \
+  || die "traductions non intégrées : lancer python3 tools/integrer_traductions.py"
+python3 -B "$ROOT/tools/integrer_version.py" --check \
+  || die "version non recopiée dans la page : lancer python3 tools/integrer_version.py"
 
 # ── 1. Runtimes ─────────────────────────────────────────────────────────────
 say "Runtimes (NW.js $NW_VERSION $FLAVOR, AppImage type-2, appimagetool)"
@@ -141,7 +143,10 @@ python3 -B "$HERE/gen-icone.py" "$ART" >/dev/null
 say "package.nw"
 WORK="$DIST/_work-$FLAVOR"
 rm -rf "$WORK"; mkdir -p "$WORK/stage" "$WORK/nw"
-cp "$ROOT/Observatoire.html" "$HERE/lanceur.html" "$WORK/stage/"
+cp "$ROOT/src/Observatoire.html" "$HERE/lanceur.html" "$WORK/stage/"
+# PRODUCT_VERSION imposée : la page livrée affiche la version du livrable.
+sed -i "s/^const APP_VERSION='[^']*';\$/const APP_VERSION='$PRODUCT_VERSION';/" "$WORK/stage/Observatoire.html"
+grep -qx "const APP_VERSION='$PRODUCT_VERSION';" "$WORK/stage/Observatoire.html" || die "version absente de la page"
 cp "$ART/icon-256.png" "$WORK/stage/icon.png"
 python3 -B - "$HERE/app-manifest.json" "$WORK/stage/package.json" "$PRODUCT_VERSION" <<'PY'
 import json, sys
@@ -158,16 +163,15 @@ chmod 644 "$WORK/stage"/*
 say "AppDir"
 APPDIR="$WORK/AppDir"
 SHARE="$APPDIR/usr/share/$LOWER"
-mkdir -p "$APPDIR/usr/bin" "$SHARE/outils" "$SHARE/mises_a_jour" "$APPDIR/usr/share/icons/hicolor/256x256/apps"
+mkdir -p "$APPDIR/usr/bin" "$SHARE/mises_a_jour" "$APPDIR/usr/share/icons/hicolor/256x256/apps"
 tar -xzf "$NWTAR" -C "$WORK/nw"
 cp -r "$WORK/nw/$NWPKG/." "$APPDIR/usr/bin/"
 mv "$APPDIR/usr/bin/nw" "$APPDIR/usr/bin/$APPNAME"
 cp "$WORK/package.nw" "$APPDIR/usr/bin/package.nw"
 printf '%s\n' "$PRODUCT_VERSION" > "$APPDIR/usr/bin/VERSION.txt"
 # Le service de collecte : la page qu'il sert, le collecteur et l'historique de départ.
-cp "$ROOT/Observatoire.html" "$SHARE/"
-cp "$ROOT/outils/actualiser_cours.py" "$SHARE/outils/"
-cp "$ROOT/mises_a_jour/historique_complet.json" "$SHARE/mises_a_jour/"
+cp "$WORK/stage/Observatoire.html" "$ROOT/src/actualiser_cours.py" "$SHARE/"
+cp "$ROOT/src/data/mises_a_jour/historique_complet.json" "$SHARE/mises_a_jour/"
 cp "$ART/icon-256.png" "$APPDIR/${LOWER}.png"
 cp "$ART/icon-256.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/${LOWER}.png"
 
@@ -190,7 +194,7 @@ if command -v python3 >/dev/null 2>&1 && python3 -B -c 'import sys; sys.exit(sys
   # précédente reste le bon, sinon langue et collectes appliquées seraient perdues.
   for PORT in 8765 8766 8767 8768 8769; do
     python3 -B -c 'import socket,sys; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(("127.0.0.1", int(sys.argv[1])))' "\$PORT" 2>/dev/null || continue
-    python3 -B "\$SHARE/outils/actualiser_cours.py" --serve --port "\$PORT" --output "\$DATA/mises_a_jour" >"\$DATA/serveur.log" 2>&1 &
+    python3 -B "\$SHARE/actualiser_cours.py" --serve --port "\$PORT" --output "\$DATA/mises_a_jour" >"\$DATA/serveur.log" 2>&1 &
     SERVER_PID=\$!
     i=0
     while [ \$i -lt 50 ] && kill -0 "\$SERVER_PID" 2>/dev/null; do
@@ -232,7 +236,9 @@ OUT="$DIST/${APPNAME}-v${PRODUCT_VERSION}${SUFFIX}-x86_64.AppImage"
 rm -f "$OUT"
 # --runtime-file passe par un chemin RELATIF : appimagetool rejette un chemin non
 # ASCII dans cette option (« Invalid byte sequence »), et celui du dépôt contient « ’ ».
-( cd "$(dirname "$AIRUNTIME")" && ARCH=x86_64 "$AITOOL" --appimage-extract-and-run --no-appstream \
+# OWD retirée : lancée depuis une AppImage (la console d'empaquetage), la recette en
+# hérite, et appimagetool s'y déplace avant de lire ce chemin relatif.
+( cd "$(dirname "$AIRUNTIME")" && env -u OWD ARCH=x86_64 "$AITOOL" --appimage-extract-and-run --no-appstream \
     --runtime-file "./$(basename "$AIRUNTIME")" "$APPDIR" "$OUT" ) >"$WORK/appimagetool.log" 2>&1 \
   || { tail -20 "$WORK/appimagetool.log"; die "appimagetool a échoué (journal : $WORK/appimagetool.log)"; }
 chmod +x "$OUT"

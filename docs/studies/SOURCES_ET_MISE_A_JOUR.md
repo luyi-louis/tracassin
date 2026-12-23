@@ -1,6 +1,6 @@
 # Sources et mise à jour des cours
 
-Documentation vérifiée le 5 septembre 2026. L’onglet **Sources & mise à jour** contient également le guide et les commandes, afin de rester utilisable dans le HTML autonome.
+Documentation vérifiée le 5 septembre 2026. La page **Sources & mise à jour** contient également le guide et les commandes, afin de rester utilisable dans le HTML autonome.
 
 ## Catalogue retenu
 
@@ -13,7 +13,7 @@ Documentation vérifiée le 5 septembre 2026. L’onglet **Sources & mise à jou
 
 | Bitcoin | Aucune : [API publique Bitstamp](https://www.bitstamp.net/api/), paire BTC/USD | Clôtures quotidiennes (00:00 UTC), USD | USD par bitcoin, moyenne mensuelle des jours du mois |
 
-**Bitcoin.** Aucun diffuseur statistique ne publie son cours. Le collecteur lit les bougies quotidiennes BTC/USD de Bitstamp (depuis le 18 août 2011, sans clé ni compte, par pages de 1000 jours) et retient, pour chaque mois civil **complet**, la moyenne arithmétique des clôtures : le premier mois (partiel) et le mois en cours sont écartés, un jour manquant arrête la collecte du bitcoin plutôt que d’être interpolé. C’est le cours d’une seule plateforme, pas un indice. Si Bitstamp ne répond pas, les séries INSEE sont tout de même actualisées et l’historique du bitcoin est conservé. Les pages brutes (environ 740 Ko par collecte) restent dans le dossier daté de `mises_a_jour/` mais ne sont pas versionnées, leurs conditions de redistribution n’étant pas établies ; leur empreinte SHA-256 est enregistrée dans `cours-insee.json`.
+**Bitcoin.** Aucun diffuseur statistique ne publie son cours. Le collecteur lit les bougies quotidiennes BTC/USD de Bitstamp (depuis le 18 août 2011, sans clé ni compte, par pages de 1000 jours) et retient, pour chaque mois civil **complet**, la moyenne arithmétique des clôtures : le premier mois (partiel) et le mois en cours sont écartés, un jour manquant arrête la collecte du bitcoin plutôt que d’être interpolé. C’est le cours d’une seule plateforme, pas un indice. Si Bitstamp ne répond pas, les séries INSEE sont tout de même actualisées et l’historique du bitcoin est conservé. Les pages brutes (environ 740 Ko par collecte) restent dans le dossier daté de `src/data/mises_a_jour/` mais ne sont pas versionnées, leurs conditions de redistribution n’étant pas établies ; leur empreinte SHA-256 est enregistrée dans `cours-insee.json`.
 
 Le collecteur utilise des séries mensuelles diffusées par l’INSEE, pas un flux de cotations instantanées. La date de consultation, la date de publication et le dernier mois observé sont trois informations distinctes. Certaines valeurs historiques peuvent être révisées.
 
@@ -28,7 +28,7 @@ Prérequis : Python 3.9 ou plus récent et une connexion Internet pour la collec
 Depuis le dossier du projet :
 
 ```bash
-python3 outils/actualiser_cours.py --serve
+python3 src/actualiser_cours.py --serve
 ```
 
 Ouvrir **http://127.0.0.1:8765**, puis **Sources & mise à jour → Rechercher les dernières données**. Examiner les périodes et les différences affichées, puis cliquer sur **Utiliser ces données**. L’opération fusionne les historiques ensemble (quatre séries INSEE, plus le bitcoin), en conservant tous les mois déjà présents ; les ratios sont recalculés avec des unités compatibles. Les CSV et le HTML sur disque ne sont pas écrasés.
@@ -40,25 +40,25 @@ Le serveur écoute uniquement sur la boucle locale. Ctrl+C l’arrête. Pour cha
 Collecter en ligne de commande :
 
 ```bash
-python3 outils/actualiser_cours.py
+python3 src/actualiser_cours.py
 ```
 
-Un dossier daté est créé sous `mises_a_jour/`, avec :
+Un dossier daté est créé sous `src/data/mises_a_jour/`, avec :
 
 - `source-insee.xml` : réponse brute de l’API ;
 - `cours-insee.json` : historiques complets normalisés et provenance.
 
-Le fichier `mises_a_jour/historique_complet.json` conserve également la dernière fusion complète. Chaque collecte repart de ce cache et ajoute les mois reçus ; les valeurs des mois communs sont actualisées. Les archives datées restent intactes, même en cas de révision. Conserver ce dossier lors du transfert du projet.
+Le fichier `src/data/mises_a_jour/historique_complet.json` conserve également la dernière fusion complète. Chaque collecte repart de ce cache et ajoute les mois reçus ; les valeurs des mois communs sont actualisées. Les archives datées restent intactes, même en cas de révision. Conserver ce dossier lors du transfert du projet.
 
 Ouvrir le HTML par double-clic, puis **Sources & mise à jour → Importer une collecte JSON** et sélectionner le second fichier. La prévisualisation et l’application des données fonctionnent hors ligne.
 
 Pour que le HTML **distribué** contienne d’office la dernière collecte, l’y intégrer :
 
 ```bash
-python3 outils/integrer_cours.py
+python3 tools/integrer_cours.py
 ```
 
-L’outil remplace les séries INSEE embarquées par celles de `mises_a_jour/historique_complet.json`, avec la même transformation que le bouton « Utiliser ces données ». Il refuse une collecte incomplète, une unité ou un identifiant différent et tout mois manquant. `--check` vérifie sans écrire ; la construction de l’AppImage l’exige.
+L’outil remplace les séries INSEE embarquées par celles de `src/data/mises_a_jour/historique_complet.json`, avec la même transformation que le bouton « Utiliser ces données ». Il refuse une collecte incomplète, une unité ou un identifiant différent et tout mois manquant. `--check` vérifie sans écrire ; la construction de l’AppImage l’exige.
 
 **Conserver la collecte JSON** télécharge également la collecte prévisualisée depuis l’interface. Les historiques INSEE appliqués sont sauvegardés dans le stockage du navigateur et restaurés au rechargement. Ce stockage dépend du navigateur et de l’adresse utilisée ; il peut être indisponible pour un fichier local ou effacé. Un message signale un échec de sauvegarde. Le JSON complet reste la sauvegarde portable à conserver. Le JSON n’est pas une sauvegarde des réglages ou des séries CSV personnelles.
 
@@ -90,7 +90,7 @@ Un délai réseau de 30 secondes et une limite de réponse de 10 Mo bornent la c
 
 ## Ajouter un fournisseur ou un scraper
 
-Le catalogue fixe `SOURCES` et l’adaptateur `parse_sdmx` se trouvent dans `outils/actualiser_cours.py`. L’interface valide aussi les identifiants et unités avec `OFFICIAL_IDS` et `OFFICIAL_UNITS`. Un changement de série exige de modifier ces deux catalogues après vérification des métadonnées ; une autre API exige un adaptateur et un format d’import explicitement validé.
+Le catalogue fixe `SOURCES` et l’adaptateur `parse_sdmx` se trouvent dans `src/actualiser_cours.py`. L’interface valide aussi les identifiants et unités avec `OFFICIAL_IDS` et `OFFICIAL_UNITS`. Un changement de série exige de modifier ces deux catalogues après vérification des métadonnées ; une autre API exige un adaptateur et un format d’import explicitement validé.
 
 Pour un site sans API ou export utilisable :
 
@@ -113,4 +113,4 @@ Le 5 septembre 2026, le collecteur et son point d’accès HTTP local ont récup
 
 ## Sources anciennes anglophones
 
-Les fichiers vérifiés, leurs CSV et les définitions sont décrits dans [Historiques anciens](historiques_anciens/README.md). L’interface charge les huit séries automatiquement et permet de les analyser hors ligne, à leur fréquence d’origine. Le sélecteur change uniquement la courbe affichée. Une copie CSV reste exportable. Les séries annuelles et les références de marché différentes sont conservées séparément, sans conversion de devise ni raccord automatique. La collecte INSEE ne modifie pas ces archives.
+Les fichiers vérifiés, leurs CSV et les définitions sont décrits dans [Historiques anciens](../../src/data/historiques_anciens/README.md). L’interface charge les huit séries automatiquement et permet de les analyser hors ligne, à leur fréquence d’origine. Le sélecteur change uniquement la courbe affichée. Une copie CSV reste exportable. Les séries annuelles et les références de marché différentes sont conservées séparément, sans conversion de devise ni raccord automatique. La collecte INSEE ne modifie pas ces archives.

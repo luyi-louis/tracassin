@@ -61,13 +61,13 @@ def validate_catalogues(directory):
     # French first; all additional languages appear automatically in the selector.
     return {code:catalogues[code] for code in ['fr','en',*sorted(catalogues.keys()-{'fr','en'})]}
 
-def build(html_path=ROOT/'Observatoire.html', directory=ROOT/'locales', check=False):
+def build(html_path=ROOT/'src'/'Observatoire.html', directory=ROOT/'src'/'locales', check=False):
     catalogues = validate_catalogues(directory)
     html = html_path.read_text(encoding='utf-8')
     if html.count(START)!=1 or html.count(END)!=1:
         raise ValueError('Translation embed markers are missing or duplicated.')
     keys = catalogues['fr']['messages'].keys()
-    static_keys = re.findall(r'data-i18n(?:-html|-aria-label|-placeholder)?="([^"]+)"', html)
+    static_keys = re.findall(r'data-i18n(?:-html|-aria-label|-placeholder|-title)?="([^"]+)"', html)
     dynamic_keys = re.findall(r"\b(?:t|I18nError)\('([\w.]+)'", html.split(END)[1])
     dynamic_keys=[k for k in dynamic_keys if not k.endswith('.')]
     if set(static_keys+dynamic_keys)-keys:
@@ -76,7 +76,7 @@ def build(html_path=ROOT/'Observatoire.html', directory=ROOT/'locales', check=Fa
     embedded='\nconst I18N_CATALOGS='+payload+';\n'
     before,tail=html.split(START);old,after=tail.split(END)
     if check:
-        if old!=embedded:raise ValueError('Embedded catalogues are stale. Run outils/integrer_traductions.py.')
+        if old!=embedded:raise ValueError('Embedded catalogues are stale. Run tools/integrer_traductions.py.')
     else:
         html_path.write_text(before+START+embedded+END+after,encoding='utf-8')
     return len(catalogues),len(keys)

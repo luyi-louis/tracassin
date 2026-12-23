@@ -93,8 +93,9 @@ def analyse(what):
     # --- LOAD DATA ---
     # =========================================================================
     
-    data_dir    = "data"
-    fig_dir     = "figs"
+    here        = os.path.dirname(os.path.abspath(__file__))
+    data_dir    = os.path.join(here, "data", "valeurs_mensuelles")
+    fig_dir     = os.path.join(here, "..", "docs", "studies", "figs")
     
     # Create figs folder if it doesn't exist
     os.makedirs(fig_dir, exist_ok=True)

@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent  # src/, or the AppImage's share folder: the page is beside this file
 API = 'https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/'
 SOURCES = {
     'or': {'id': '010002061', 'name': 'Or', 'unit': 'USD / once troy', 'sourceUnit': 'USD', 'factor': 1, 'term': 'or'},
@@ -305,7 +305,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--serve', action='store_true', help='Ouvrir un serveur local pour le bouton de mise à jour HTML.')
     parser.add_argument('--port', type=int, default=8765)
-    parser.add_argument('--output', type=Path, default=ROOT/'mises_a_jour', help='Dossier des archives de collecte.')
+    parser.add_argument('--output', type=Path, default=ROOT/'data'/'mises_a_jour', help='Dossier des archives de collecte.')
     args = parser.parse_args()
     if args.serve:
         serve(args.port, args.output)

@@ -10,7 +10,7 @@ import math
 import re
 import openpyxl
 from bs4 import BeautifulSoup
-ROOT = Path(__file__).resolve().parents[1] / 'historiques_anciens'
+ROOT = Path(__file__).resolve().parents[1] / 'src' / 'data' / 'historiques_anciens'
 
 def write_series(key, rows, unit, frequency, source, source_file, **extra):
     assert rows and all(math.isfinite(v) and v > 0 for _, v in rows)

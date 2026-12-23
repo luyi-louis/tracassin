@@ -1,7 +1,7 @@
-// Optional DOM integration test: see locales/README.md.
+// Optional DOM integration test: see src/locales/README.md.
 const {JSDOM}=require(process.env.JSDOM_PATH || 'jsdom');
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const html=fs.readFileSync(require('node:path').join(__dirname,'..','Observatoire.html'),'utf8');let blob;
+const html=fs.readFileSync(require('node:path').join(__dirname,'..','src','Observatoire.html'),'utf8');let blob;
 const dom=new JSDOM(html,{runScripts:'dangerously',url:'http://127.0.0.1:8765',beforeParse(w){
  w.ResizeObserver=class{observe(){}};Object.defineProperty(w.HTMLElement.prototype,'clientWidth',{get(){return 1120}});
  w.URL.createObjectURL=b=>{blob=b;return 'blob:test'};w.URL.revokeObjectURL=()=>{};w.Blob=Blob;
@@ -17,7 +17,7 @@ const dataBefore=run('JSON.stringify(DATA)');
 $('start').value='2022-01';$('end').value='2025-12';$('rsiPeriod').value=7;run('render();showPage("method");setLanguage("en")');
 assert.equal(w.document.documentElement.lang,'en');
 assert.equal(w.localStorage.getItem('observatoire.language'),'en');
-assert.equal($('methodTab').textContent,'Settings & calculation methods');
+assert.equal($('methodTab').textContent,'Calculation methods');
 assert.equal($('methodPage').hidden,false);assert.equal($('start').value,'2022-01');assert.equal($('rsiPeriod').value,'7');
 assert.ok($('m-adf').textContent.includes('The null hypothesis'));
 assert.equal(run('JSON.stringify(DATA)'),dataBefore);
@@ -36,7 +36,7 @@ run('exportFigure("price")');
  run('setLanguage("ru")');
  assert.equal(w.document.documentElement.lang,'ru');
  assert.equal(w.localStorage.getItem('observatoire.language'),'ru');
- assert.equal($('methodTab').textContent,'Настройки и методика расчёта');
+ assert.equal($('methodTab').textContent,'Методика расчёта');
  assert.ok($('m-adf').textContent.includes('Нулевая гипотеза'));
  assert.ok($('importError').textContent.startsWith('Строка 2:'));
  assert.equal(run('fmt(1234.5)'), '1\u00a0234,50');
@@ -91,7 +91,7 @@ run('exportFigure("price")');
  run("setLanguage('fr')");assert.equal(w.document.querySelectorAll('#helpPage .help-card').length,9);
  $('helpTab').click();assert.equal($('helpPage').hidden,false);assert.equal($('analysisPage').hidden,true);
  assert.ok($('h-rsi').textContent.includes('RSI = 100 − 100 / (1 + RS)'));
- assert.ok($('helpPage').querySelector('.intro').textContent.includes('«\u00a0Paramètres & méthode de calcul\u00a0»'));
+ assert.ok($('helpPage').querySelector('.intro').textContent.includes('«\u00a0Méthode de calcul\u00a0»'));
  run("showPage('analysis')");w.document.querySelector('[data-help="momentum"]').click();
  assert.equal($('helpPage').hidden,false);assert.equal(w.document.activeElement.id,'h-rsi');
  run("showPage('analysis');momentum='macd';render()");w.document.querySelector('[data-help="momentum"]').click();assert.equal(w.document.activeElement.id,'h-macd');
@@ -102,10 +102,10 @@ run('exportFigure("price")');
  // Dark theme: tokens and chart palette follow the choice; the exported SVG keeps the light figure palette.
  $('themeSelect').value='dark';$('themeSelect').dispatchEvent(new w.Event('change'));
  assert.equal(w.document.documentElement.dataset.theme,'dark');assert.equal(w.localStorage.getItem('observatoire.theme'),'dark');
- assert.equal(run('SCI===SCI_DARK'),true);assert.ok($('price').innerHTML.includes('fill="#171f1c"'));
+ assert.equal(run('SCI===SCI_DARK'),true);assert.ok($('price').innerHTML.includes('fill="#1b2029"'));
  run('exportFigure("price")');const darkExport=await blob.text();
- assert.ok(darkExport.includes('fill="white"'));assert.ok(!darkExport.includes('#171f1c'));
- assert.ok($('price').innerHTML.includes('fill="#171f1c"'));
+ assert.ok(darkExport.includes('fill="white"'));assert.ok(!darkExport.includes('#1b2029'));
+ assert.ok($('price').innerHTML.includes('fill="#1b2029"'));
  $('themeSelect').value='auto';$('themeSelect').dispatchEvent(new w.Event('change'));
  assert.equal(w.document.documentElement.dataset.theme,undefined);assert.equal(run('SCI===SCI_LIGHT'),true);
  // Free ratio: any numerator and denominator, unit deduced; bitcoin is an asset of its own.
@@ -125,10 +125,36 @@ run('exportFigure("price")');
  run("setLanguage('ru')");assert.ok($('status').textContent.startsWith('У двух рядов отношения'));
  run("setLanguage('fr');ratioPair.num='insee_or';ratioPair.den='insee_argent';asset='or';nav();setRange(0)");
  assert.equal($('ratioControls').hidden,true);assert.equal($('seriesSelect').hidden,false);
+ // Side bar: one entry marked, the fold remembered, arrow keys from entry to entry.
+ const current=()=>[...w.document.querySelectorAll('.side [aria-current="page"]')].map(b=>b.textContent);
+ assert.deepEqual(current(),['Or']);$('settingsTab').click();assert.deepEqual(current(),['Réglages']);assert.equal($('settingsPage').hidden,false);
+ assert.equal($('sideVersion').textContent,run('APP_VERSION'));assert.equal($('aboutVersion').textContent,run('APP_VERSION'));
+ $('sideFold').click();assert.equal($('side').dataset.side,'folded');assert.equal(w.localStorage.getItem('observatoire.side'),'folded');assert.equal($('helpTab').title,'Aide');
+ $('sideFind').click();assert.equal($('side').dataset.side,'open');assert.equal(w.document.activeElement.id,'search');assert.equal($('helpTab').title,'');
+ $('overviewTab').focus();$('overviewTab').dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));assert.equal(w.document.activeElement.textContent,'Or');
+ // Search: accents ignored, a series, an indicator's card, nothing.
+ const search=(text,key)=>{$('search').value=text;$('search').dispatchEvent(new w.Event('input'));if(key)$('search').dispatchEvent(new w.KeyboardEvent('keydown',{key}))};
+ search('petrole americain');assert.equal($('searchResults').children.length,1);search('petrole americain','Enter');
+ assert.equal($('searchResults').hidden,true);assert.equal($('seriesSelect').value,'eia_petrole_us');assert.equal($('start').value,'1859');assert.deepEqual(current(),['Brent']);
+ search('bollinger bandes','Enter');assert.equal(w.document.activeElement.id,'h-bb');
+ search('zzz');assert.equal($('searchResults').textContent,'Aucun résultat');search('zzz','Escape');assert.equal($('searchResults').hidden,true);
+ // Overview: every series, the same measures as the analysis over the whole history, sorted, filtered, opened.
+ $('overviewTab').click();const lines=()=>[...$('overviewRows').rows].map(r=>[...r.cells].map(c=>c.textContent));
+ assert.equal(lines().length,run('allSeries().length'));assert.ok(!$('overviewPage').textContent.includes('undefined'));
+ for(const key of ['usgs_or','insee_argent','bitstamp_bitcoin']){
+  const cells=[...$('overviewRows').querySelector(`[data-key="${key}"]`).cells].map(c=>c.textContent);run(`openSeries('${key}')`);
+  const values=[...$('metrics').querySelectorAll('.value')].map(v=>v.textContent);
+  assert.deepEqual([cells[4],cells[7],cells[8],cells[9]],[values[0],values[2],values[3],values[4]]);$('overviewTab').click();
+ }
+ w.document.querySelector('[data-sort="vol"]').click();w.document.querySelector('[data-sort="vol"]').click();
+ assert.deepEqual(lines().map(l=>l[8]),[...run('allSeries().map(overviewRow).sort((a,b)=>b.vol-a.vol).map(r=>fmt(r.vol)+" %")')]);assert.equal(w.document.querySelector('[data-sort="vol"]').getAttribute('aria-sort'),'descending');
+ $('overviewFilter').value='cuivre mensuel';$('overviewFilter').dispatchEvent(new w.Event('input'));assert.equal(lines().length,2);assert.equal($('overviewCount').textContent,'2 / '+run('allSeries().length')+' séries');
+ $('overviewRows').rows[0].cells[1].click();assert.equal($('analysisPage').hidden,false);assert.equal($('assetTitle').textContent,'Cuivre');
+ run("overviewSort.key='name';overviewSort.direction=1;openSeries('insee_or')");
  // The registry accepts further complete locales without a fixed language switch.
  run(`I18N_CATALOGS.es={...I18N_CATALOGS.en,label:'Test language',locale:'es-ES',messages:Object.fromEntries(Object.entries(I18N_CATALOGS.en.messages).map(([k,v])=>[k,'⟦'+v+'⟧']))};setLanguage('es');`);
  assert.equal(w.document.documentElement.lang,'es');assert.ok($('methodTab').textContent.startsWith('⟦'));
  assert.ok($('updateStatus').textContent.startsWith('⟦'));
  run('showPage("analysis")');assert.ok($('price').textContent.includes('⟦Price ['));
- console.log('OK: DOM FR/EN/RU, complete guide, figures, numeric locale, errors, imports, unchanged state, SVG export, help tab, dark theme and an additional language.');w.close();
+ console.log('OK: DOM FR/EN/RU, complete guide, figures, numeric locale, errors, imports, unchanged state, SVG export, help page, dark theme, side bar, search, overview and an additional language.');w.close();
 })().catch(e=>{console.error(e);process.exitCode=1;w.close()});

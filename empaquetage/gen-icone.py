@@ -3,14 +3,14 @@
 
 Usage : python3 gen-icone.py DOSSIER   → DOSSIER/icon-256.png et icon-512.png
 Rendu suréchantillonné puis réduit (LANCZOS) ; déterministe, sans police ni réseau.
-Couleurs reprises des jetons de la page (--green #24735e, --paper, --ink).
+Couleurs reprises des jetons de la page (--accent #2b6cb0, --panel, --text, --line).
 """
 import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-PAPER, INK, GREEN, GOLD, LINE = (255, 255, 255), (32, 46, 42), (36, 115, 94), (196, 154, 46), (227, 232, 226)
+PAPER, INK, ACCENT, GOLD, LINE = (255, 255, 255), (27, 34, 48), (43, 108, 176), (196, 154, 46), (221, 225, 232)
 # Monthly-like path, rising with two drawdowns: the app's subject, not a logo.
 PATH = [0.22, 0.30, 0.26, 0.38, 0.45, 0.40, 0.52, 0.47, 0.60, 0.72, 0.66, 0.80]
 
@@ -20,7 +20,7 @@ def render(size, ss=4):
     img = Image.new('RGBA', (n, n), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     r = n * 0.18
-    d.rounded_rectangle([n * .04, n * .04, n * .96, n * .96], radius=r, fill=GREEN)
+    d.rounded_rectangle([n * .04, n * .04, n * .96, n * .96], radius=r, fill=ACCENT)
     # White plot frame, closed on four sides (convention of the app's figures).
     x0, y0, x1, y1 = n * .17, n * .19, n * .83, n * .81
     d.rounded_rectangle([x0, y0, x1, y1], radius=n * .03, fill=PAPER)

@@ -5,13 +5,13 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('embed', ROOT / 'outils/integrer_cours.py')
+spec = importlib.util.spec_from_file_location('embed', ROOT / 'tools/integrer_cours.py')
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 
 def package():
-    return json.loads((ROOT / 'mises_a_jour/historique_complet.json').read_text(encoding='utf-8'))
+    return json.loads((ROOT / 'src/data/mises_a_jour/historique_complet.json').read_text(encoding='utf-8'))
 
 
 class EmbedTests(unittest.TestCase):
@@ -24,14 +24,14 @@ class EmbedTests(unittest.TestCase):
     def test_rebuild_is_idempotent(self):
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp) / 'page.html'
-            copy.write_text((ROOT / 'Observatoire.html').read_text(encoding='utf-8'), encoding='utf-8')
+            copy.write_text((ROOT / 'src/Observatoire.html').read_text(encoding='utf-8'), encoding='utf-8')
             before = copy.read_bytes()
             module.build(html_path=copy)
             self.assertEqual(copy.read_bytes(), before)
 
     def test_meta_matches_page_install_history(self):
         p = package()
-        line = next(l for l in (ROOT / 'Observatoire.html').read_text(encoding='utf-8').split('\n')
+        line = next(l for l in (ROOT / 'src/Observatoire.html').read_text(encoding='utf-8').split('\n')
                     if l.startswith('const META='))
         meta = json.loads(line[len('const META='):-1])
         self.assertEqual(meta['or']['retrievedAt'], p['retrievedAt'])

@@ -1,0 +1,63 @@
+{
+  "schema": "project-card/2",
+  "id": "OBS",
+  "slug": "observatoire",
+  "folder": "observatoire",
+  "name": "Observatoire",
+  "kind": "application",
+  "level": "DEV",
+  "state": "active",
+  "standard": {
+    "schema": "project-standard/5",
+    "level": 1
+  },
+  "languages": {
+    "code": "en-GB",
+    "ui": "fr",
+    "docs": "fr"
+  },
+  "version": {
+    "scheme": "X.Y.Z",
+    "source": "empaquetage/build-observatoire-appimage.sh",
+    "pattern": "^PRODUCT_VERSION=\"\\$\\{PRODUCT_VERSION:-([0-9]+\\.[0-9]+\\.[0-9]+)\\}\"$"
+  },
+  "launcher": null,
+  "entry": "src/Observatoire.html",
+  "ports": [
+    8765
+  ],
+  "env_prefix": null,
+  "tests": {
+    "command": [
+      "python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "tests/run.py"
+    ],
+    "report": null,
+    "heavy": false
+  },
+  "tickets": null,
+  "packaging": null,
+  "frozen_copies": [],
+  "depends_on": [
+    "chaine-empaquetage"
+  ],
+  "feeds": [],
+  "private": [],
+  "docs": {
+    "state": "sandbox/START-HERE.md",
+    "checklist": "docs/checklist",
+    "studies": "docs/studies",
+    "news": null,
+    "build_index": "docs/build-index"
+  },
+  "extra_roots": [
+    {
+      "name": "empaquetage",
+      "reason": "AppImage recipe, run at this path by the Observatoire card of the Packaging console; moves with that console."
+    }
+  ],
+  "notes": "Code already under src/; level 1 because the recipe stays in empaquetage/. The repository has a public remote: sandbox/ is ignored by git (the user's rule of 23/12/2026), against PS-14. folder: the name a clone takes. level DEV: not in the ecosystem register."
+}

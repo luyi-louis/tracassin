@@ -44,7 +44,7 @@ Il s’agit de pétrole américain, **pas de Brent**. Cela permet une étude du 
 Pour reproduire les extractions hors ligne depuis les archives :
 
 ```bash
-python3 outils/extraire_historiques_anciens.py
+python3 tools/extraire_historiques_anciens.py
 ```
 
 Dépendances propres à cet extracteur : `openpyxl` et `beautifulsoup4`. Le collecteur INSEE reste indépendant et n’utilise que la bibliothèque standard. Les anciennes données ne sont pas automatiquement actualisées par le bouton INSEE : une nouvelle édition doit être archivée et contrôlée avec les mêmes définitions avant de remplacer une extraction. Les archives actuelles restent conservées.
