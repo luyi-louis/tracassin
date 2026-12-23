@@ -26,7 +26,7 @@ Racine fermée : `AGENTS.md`, `README.md`, `project.json`, `.gitignore`, et des 
   - textes : `src/locales/*.json`, trois langues ensemble → `tools/integrer_traductions.py` ;
   - version : `PRODUCT_VERSION` de `empaquetage/build-observatoire-appimage.sh`, seule source → `tools/integrer_version.py`.
 - `src/actualiser_cours.py` cherche la page à côté de lui : l’AppImage les range dans le même dossier.
-- Clés du navigateur à ne pas renommer : `observatoire.theme`, `.language`, `.history.v1`, `.side`.
+- Clés du navigateur à ne pas renommer : `observatoire.theme`, `.language`, `.history.v1`, `.side`, `.tour`.
 
 ## Le style
 
@@ -34,6 +34,8 @@ Racine fermée : `AGENTS.md`, `README.md`, `project.json`, `.gitignore`, et des 
   jetons de `:root`, jamais en dur.
 - Graphes : figures scientifiques (cadre fermé, unités, courbe seule noire). Les SVG exportés gardent la palette claire.
 - Mise en page selon la largeur du contenu (`@container`), pas de la fenêtre.
+- Visite guidée (`TOUR`, fin du script) : chaque étape lit ses chiffres dans la page ; un bouton renommé ou déplacé se vérifie par
+  `tests/tour.browser.cjs`.
 - Chaque série ouverte a sa vue d’ensemble : une mesure ajoutée à l’une s’ajoute à l’autre.
 
 ## Les données
@@ -45,5 +47,6 @@ Racine fermée : `AGENTS.md`, `README.md`, `project.json`, `.gitignore`, et des 
 
 1. `python3 -B tests/run.py` : rien en échec ; dire ce qui est sauté.
 2. `python3 -B tools/build-index.py --check` et `python3 -B tools/usb.py --check`.
-3. Version relevée dans la recette, recopiée dans la page ; checklist `docs/checklist/checklist-test-v<version>.html`.
+3. Version relevée dans la recette, recopiée dans la page ; checklist `docs/checklist/checklist-test-v<version>.html` ;
+   diaporama refait par `tools/build-tutorial.py` (Playwright), son lien dans le README.
 4. `git add` fichier par fichier. Aucun envoi sans demande de l’utilisateur.

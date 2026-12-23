@@ -5,7 +5,7 @@ const html=fs.readFileSync(require('node:path').join(__dirname,'..','src','Obser
 const dom=new JSDOM(html,{runScripts:'dangerously',url:'http://127.0.0.1:8765',beforeParse(w){
  w.ResizeObserver=class{observe(){}};Object.defineProperty(w.HTMLElement.prototype,'clientWidth',{get(){return 1120}});
  w.URL.createObjectURL=b=>{blob=b;return 'blob:test'};w.URL.revokeObjectURL=()=>{};w.Blob=Blob;
- w.HTMLAnchorElement.prototype.click=function(){};
+ w.HTMLAnchorElement.prototype.click=function(){};w.localStorage.setItem('observatoire.tour','seen');
 }});
 const w=dom.window,$=id=>w.document.getElementById(id),run=s=>w.eval(s);
 const EMBEDDED=run('DATA.or.length');
@@ -62,7 +62,7 @@ run('exportFigure("price")');
  const savedHistory=w.localStorage.getItem('observatoire.history.v1');
  const reloaded=new JSDOM(html,{runScripts:'dangerously',url:'http://127.0.0.1:8765',beforeParse(other){
   other.ResizeObserver=class{observe(){}};
-  other.localStorage.setItem('observatoire.history.v1',savedHistory);
+  other.localStorage.setItem('observatoire.history.v1',savedHistory);other.localStorage.setItem('observatoire.tour','seen');
  }});
  assert.equal(reloaded.window.eval('DATA.or.length'),EMBEDDED);
  assert.equal(reloaded.window.eval("DATA.or.find(r=>r.date==='2026-01').price"),100);

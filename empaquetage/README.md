@@ -4,7 +4,7 @@ Un seul fichier, sans installation ni droits administrateur : une fenêtre
 NW.js qui affiche `src/Observatoire.html`.
 
 ```bash
-./empaquetage/build-observatoire-appimage.sh             # → empaquetage/dist/Observatoire-v0.4.0-x86_64.AppImage
+./empaquetage/build-observatoire-appimage.sh             # → empaquetage/dist/Observatoire-v0.5.0-x86_64.AppImage
 ./empaquetage/build-observatoire-appimage.sh --install   # + entrée dans le menu des applications
 ./empaquetage/build-observatoire-appimage.sh --uninstall # retire l'entrée (garde les collectes)
 ```

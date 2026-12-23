@@ -11,7 +11,10 @@ Aucun lanceur (« no launcher ») : la page s’ouvre telle quelle.
 - **Navigateur** : [télécharger le projet](https://github.com/luyi-louis/observatoire/archive/refs/heads/main.zip),
   décompresser, ouvrir [src/Observatoire.html](src/Observatoire.html).
 - **Avec la collecte INSEE et Bitstamp** : `python3 src/actualiser_cours.py --serve`, puis <http://127.0.0.1:8765>.
+- **Premier lancement** : une visite guidée s’ouvre ; elle se relance depuis la page Aide.
 - **AppImage Linux** : `empaquetage/build-observatoire-appimage.sh` ([détails](empaquetage/README.md)).
+
+[Tutoriel en diapositives](docs/studies/tutorial-v0.5.0.html), à télécharger puis ouvrir dans un navigateur.
 
 ## Contenu
 
@@ -25,7 +28,8 @@ Aucun lanceur (« no launcher ») : la page s’ouvre telle quelle.
 
 - `src/` : la page, le collecteur, les textes ([langues](src/locales/README.md)) et les données publiques
   ([historiques anciens](src/data/historiques_anciens/README.md)) ; `Analyse_Stock.py`, le script d’origine.
-- `tools/` : intégration des cours, des textes et de la version dans la page ; index de construction ; dossier USB.
+- `tools/` : intégration des cours, des textes et de la version dans la page ; index de construction ;
+  dossier USB ; diaporama du tutoriel.
 - `docs/studies/` : [utilisation](docs/studies/LISEZMOI.md), [sources](docs/studies/SOURCES_ET_MISE_A_JOUR.md),
   [document LaTeX](docs/studies/tex/main.tex) et ses figures. `docs/checklist/` : essais à la main, par version.
 - `empaquetage/` : recette de l’AppImage. `tests/` : essais. [AGENTS.md](AGENTS.md) : règles.
@@ -35,6 +39,10 @@ Aucun lanceur (« no launcher ») : la page s’ouvre telle quelle.
 ## Vérifier
 
 `python3 -B tests/run.py` (Python 3 et Node.js ; les essais de page demandent aussi jsdom et Playwright).
+
+## Citer
+
+Toutes les versions : [doi.org/10.5281/zenodo.17408896](https://doi.org/10.5281/zenodo.17408896).
 
 ## Attribution
 

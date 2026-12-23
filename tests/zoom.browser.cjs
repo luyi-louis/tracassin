@@ -1,7 +1,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH});try{
- const p=await browser.newPage({viewport:{width:1440,height:1300}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const p=await browser.newPage({viewport:{width:1440,height:1300}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.addInitScript(()=>localStorage.setItem('observatoire.tour','seen'));
  await p.goto(pathToFileURL(path.join(__dirname,'..','src','Observatoire.html')).href);
  assert.equal(await p.locator('#goldUnit').inputValue(),'ounce');
  const ounce=await p.evaluate(()=>visible[0].price);assert.ok(Math.abs(ounce-609000*31.1034768/1e6)<1e-12);

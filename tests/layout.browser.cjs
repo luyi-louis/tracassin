@@ -5,7 +5,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=requi
  const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH});
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1200}}),errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>localStorage.setItem('observatoire.tour','seen'));
   await page.goto(pathToFileURL(path.join(__dirname,'..','src','Observatoire.html')).href);
   await page.locator('#price .plot-frame').waitFor();
   assert.equal(await page.locator('#seriesSelect').inputValue(),'usgs_or');
@@ -34,6 +34,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=requi
    await page.evaluate(n=>showPage(n),name);
    assert.deepEqual(await page.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,$('stage').scrollWidth-$('stage').clientWidth]),[0,0],name);
   }
+  for(const l of ['fr','en','ru']){await page.evaluate(l=>{setLanguage(l);openAsset('ratio')},l);assert.equal(await page.evaluate(()=>$('stage').scrollWidth-$('stage').clientWidth),0,'ratio '+l)}
   await page.locator('#sourcesTab').click();assert.equal(await page.locator('#archiveSelect option').count(),8);
   assert.deepEqual(errors,[]);
   console.log('OK : disposition sur deux colonnes, cadres, courbes noires, russe, mobile et archives autonomes.');
