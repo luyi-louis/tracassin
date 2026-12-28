@@ -4,6 +4,14 @@ Application HTML autonome : historiques de l’or, de l’argent, du cuivre, du 
 d’entre eux, indicateurs et graphes scientifiques. Hors ligne, sans installation. Français, anglais, russe ; thème
 clair ou sombre.
 
+![L’or depuis 1990 : cours et moyennes, RSI, volatilité](docs/studies/screenshots/analyse-or.png)
+
+| Ratio libre entre deux séries | Thème sombre |
+|---|---|
+| ![Ratio or / argent](docs/studies/screenshots/ratio-or-argent.png) | ![Le bitcoin, thème sombre](docs/studies/screenshots/theme-sombre.png) |
+
+![Vue d’ensemble des 13 séries](docs/studies/screenshots/vue-ensemble.png)
+
 ## Lancer
 
 Aucun lanceur (« no launcher ») : la page s’ouvre telle quelle.
@@ -29,7 +37,7 @@ Aucun lanceur (« no launcher ») : la page s’ouvre telle quelle.
 - `src/` : la page, le collecteur, les textes ([langues](src/locales/README.md)) et les données publiques
   ([historiques anciens](src/data/historiques_anciens/README.md)) ; `Analyse_Stock.py`, le script d’origine.
 - `tools/` : intégration des cours, des textes et de la version dans la page ; index de construction ;
-  dossier USB ; diaporama du tutoriel.
+  dossier USB ; diaporama du tutoriel ; captures d’écran de cette page.
 - `docs/studies/` : [utilisation](docs/studies/LISEZMOI.md), [sources](docs/studies/SOURCES_ET_MISE_A_JOUR.md),
   [document LaTeX](docs/studies/tex/main.tex) et ses figures. `docs/checklist/` : essais à la main, par version.
 - `empaquetage/` : recette de l’AppImage. `tests/` : essais. [AGENTS.md](AGENTS.md) : règles.

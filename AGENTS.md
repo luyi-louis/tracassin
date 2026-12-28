@@ -49,4 +49,5 @@ Racine fermée : `AGENTS.md`, `README.md`, `project.json`, `.gitignore`, et des 
 2. `python3 -B tools/build-index.py --check` et `python3 -B tools/usb.py --check`.
 3. Version relevée dans la recette, recopiée dans la page ; checklist `docs/checklist/checklist-test-v<version>.html` ;
    diaporama refait par `tools/build-tutorial.py` (Playwright), son lien dans le README.
+   Captures du README refaites par `tools/take-screenshots.py`, regardées une par une.
 4. `git add` fichier par fichier. Aucun envoi sans demande de l’utilisateur.
