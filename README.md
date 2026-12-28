@@ -48,6 +48,12 @@ Aucun lanceur (« no launcher ») : la page s’ouvre telle quelle.
 
 `python3 -B tests/run.py` (Python 3 et Node.js ; les essais de page demandent aussi jsdom et Playwright).
 
+## L’ensemble
+
+Observatoire a été monté avec des agents de code, selon un manuel que j’ai écrit au fur et à mesure :
+[*Conduite agentique*](https://github.com/luyi-louis/conduite-agentique), un livre gratuit. Le même manuel a servi à d’autres
+projets, à disposition eux aussi : [la liste est là](https://github.com/luyi-louis/conduite-agentique#ce-quil-a-servi-à-faire).
+
 ## Citer
 
 Toutes les versions : [doi.org/10.5281/zenodo.17408896](https://doi.org/10.5281/zenodo.17408896).
