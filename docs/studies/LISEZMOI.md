@@ -4,7 +4,7 @@ Ouvrir **src/Tracassin.html** dans un navigateur récent, par double-clic. Ce fi
 
 Les historiques anciens sont chargés automatiquement et affichés par défaut : métaux dès 1900, pétrole américain dès 1859. Choisir un actif, une courbe source et une période, activer les moyennes mobiles ou Bollinger, puis explorer les graphiques au survol ou au toucher. Les vues RSI/MACD et volatilité/drawdown sont commutables. L’échelle propose cours, base 100 et axe logarithmique. Le bouton **Ratio** calcule A / B entre deux séries quelconques de même fréquence, choisies dans deux listes (numérateur, dénominateur ; ⇄ les inverse) : or / argent par défaut, mais aussi or / bitcoin, cuivre / bitcoin, bitcoin / argent, ou deux historiques annuels USGS. Le dollar se simplifie et l’unité est déduite : or / bitcoin s’exprime en bitcoins par once troy. Un CSV importé donne un « ratio brut », signalé. La page **Aide** consacre une fiche à chaque indicateur (moyennes mobiles, Bollinger, RSI, MACD, volatilité, drawdown, rendement annualisé, base 100 et axe logarithmique, ratio entre deux séries) : ce qu’il mesure, sa définition, comment le lire et ses limites, sans prérequis en finance. Le bouton « ? » de chaque graphe ouvre directement la fiche de ce qui est affiché. La page **Méthode de calcul** est un guide pédagogique adapté du document LaTeX : formules, interprétations, exemples et conventions de calcul, en huit chapitres. La page **Réglages** rassemble la langue, le thème et les fenêtres du RSI, de Bollinger et de la volatilité.
 
-Au premier lancement, une visite guidée de huit étapes s’ouvre sur un exemple ; elle se relance depuis la page **Aide**. Le [tutoriel en diapositives](tutorial-v0.6.1.html) reprend l’ensemble : flèches du clavier pour avancer, impression en PDF possible.
+Au premier lancement, une visite guidée de huit étapes s’ouvre sur un exemple ; elle se relance depuis la page **Aide**. Le [tutoriel en diapositives](tutorial-v0.6.2.html) reprend l’ensemble : flèches du clavier pour avancer, impression en PDF possible.
 
 La barre latérale mène aux actifs et aux pages ; ‹ la replie en icônes (choix mémorisé), et les flèches, Début et Fin passent d’une entrée à l’autre. Son champ de recherche trouve une série, une page, une fiche d’aide ou un chapitre (↑ ↓, Entrée, Échap). La **Vue d’ensemble** liste toutes les séries sur leur historique complet (dernier cours, variation sur 1 an, CAGR, volatilité, perte maximale) : un clic sur un en-tête trie, le champ filtre, un clic sur une ligne ouvre la série.
 
@@ -14,7 +14,7 @@ Les CSV initiaux remontaient déjà à 1990 et restent intacts. Le CSV cuivre in
 
 Validation des calculs et du lecteur CSV : `python3 -B tests/run.py`.
 
-Louis Tomczyk, licence Apache 2.0 depuis la 0.6.1 ; le document de cours (`tex/`) reste sous CC BY-SA 4.0. D’après `Analyse_Stock.py`, l’application ajoute une interface HTML autonome et initialise les indicateurs sur l’historique antérieur à la période affichée.
+Louis Tomczyk, licence Apache 2.0 depuis la 0.6.1, document de cours (`tex/`) compris depuis la 0.6.2. D’après `Analyse_Stock.py`, l’application ajoute une interface HTML autonome et initialise les indicateurs sur l’historique antérieur à la période affichée.
 
 ## Sources et actualisation
 

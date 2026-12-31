@@ -25,7 +25,7 @@ Aucun lanceur (« no launcher ») : la page s’ouvre telle quelle.
 - **Premier lancement** : une visite guidée s’ouvre ; elle se relance depuis la page Aide.
 - **AppImage Linux** : `empaquetage/build-tracassin-appimage.sh` ([détails](empaquetage/README.md)).
 
-[Tutoriel en diapositives](docs/studies/tutorial-v0.6.1.html), à télécharger puis ouvrir dans un navigateur.
+[Tutoriel en diapositives](docs/studies/tutorial-v0.6.2.html), à télécharger puis ouvrir dans un navigateur.
 
 ## Contenu
 
@@ -65,6 +65,5 @@ jusqu’à la 0.5.0.
 ## Licence
 
 Louis Tomczyk, [Apache 2.0](LICENSE) depuis la 0.6.1 ([NOTICE](NOTICE)) : utiliser, modifier, redistribuer, y compris dans un
-produit, en gardant la licence et la notice. Le [document de cours](docs/studies/tex/main.tex) reste sous
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ; les données tierces gardent leur provenance et les
-conditions de leurs fournisseurs.
+produit, en gardant la licence et la notice. Le [document de cours](docs/studies/tex/main.tex)
+aussi, depuis la 0.6.2. Les données tierces gardent leur provenance et les conditions de leurs fournisseurs.

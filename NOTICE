@@ -3,14 +3,11 @@ Copyright 2025-2026 Louis Tomczyk
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-Not covered by it:
-
-- the course document "Outils d'analyse d'un cours boursier" (docs/studies/tex/ and its PDF in docs/studies/), by Louis
-  Tomczyk, Creative Commons Attribution-ShareAlike 4.0 International;
-- the price series (src/data/ and their copy in src/Tracassin.html), published by USGS, EIA, the World Bank, INSEE and
-  Bitstamp: each keeps its provider's terms; sources in docs/studies/SOURCES_ET_MISE_A_JOUR.md.
+Not covered by it: the price series (src/data/ and their copy in src/Tracassin.html), published by USGS, EIA, the World Bank, INSEE and
+Bitstamp: each keeps its provider's terms; sources in docs/studies/SOURCES_ET_MISE_A_JOUR.md.
 
 A packaged copy also carries NW.js (MIT), with Chromium, Node.js and FFmpeg (LGPL 2.1): their licences are in
 credits.html, beside the program.
 
-Versions up to 0.6.0 were published under CC BY-SA 4.0 and stay available under it.
+Versions up to 0.6.0, and the course document (docs/studies/tex/ and its PDF) up to 0.6.1, were published under
+CC BY-SA 4.0 and stay available under it.

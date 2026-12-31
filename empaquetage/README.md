@@ -4,12 +4,12 @@ Un seul fichier, sans installation ni droits administrateur : une fenêtre
 NW.js qui affiche `src/Tracassin.html`.
 
 ```bash
-./empaquetage/build-tracassin-appimage.sh             # → empaquetage/dist/Tracassin-v0.6.1-x86_64.AppImage
+./empaquetage/build-tracassin-appimage.sh             # → empaquetage/dist/Tracassin-v0.6.2-x86_64.AppImage
 ./empaquetage/build-tracassin-appimage.sh --install   # + entrée dans le menu des applications
 ./empaquetage/build-tracassin-appimage.sh --uninstall # retire l'entrée (garde les collectes)
 ```
 
-`PRODUCT_VERSION=0.6.1` change la version du livrable, écrite dans le script
+`PRODUCT_VERSION=0.6.2` change la version du livrable, écrite dans le script
 seulement ; `tools/integrer_version.py` la recopie dans la page. `NW_FLAVOR=sdk` construit une variante avec DevTools, nommée
 `…-sdk-…`, qui sert uniquement aux vérifications automatiques.
 

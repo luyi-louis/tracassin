@@ -17,7 +17,7 @@ Deux écarts voulus :
 - `empaquetage/` reste à la racine : la console d’empaquetage y lance la recette. Il part avec elle, pas avant.
 
 Racine fermée : `AGENTS.md`, `README.md`, `LICENSE`, `NOTICE`, `project.json`, `.gitignore`, et des dossiers.
-Licence : Apache 2.0 ; `docs/studies/tex/` et son PDF, CC BY-SA 4.0.
+Licence : Apache 2.0, document de cours compris.
 
 ## La page
 

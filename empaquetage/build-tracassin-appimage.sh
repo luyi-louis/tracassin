@@ -41,7 +41,7 @@ APPNAME="Tracassin"
 LOWER="tracassin"
 
 # La version du LIVRABLE : écrite ici seulement. tools/integrer_version.py la recopie dans la page.
-PRODUCT_VERSION="${PRODUCT_VERSION:-0.6.1}"
+PRODUCT_VERSION="${PRODUCT_VERSION:-0.6.2}"
 FLAVOR="${NW_FLAVOR:-normal}"
 NW_VERSION="v0.113.0"
 

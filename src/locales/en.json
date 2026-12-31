@@ -139,7 +139,7 @@
     "html.139": "Base 100 transforms the price and overlaid curves. The logarithmic axis retains their values and units but changes the vertical spacing of ticks. Neither choice changes RSI, MACD or the cards. A zero or negative Bollinger bound cannot be represented on a logarithmic axis; the band is interrupted there. The linear scale includes zero by default; “Data range” provides a more detailed view.",
     "html.140": "Imports must be continuous, without duplicates, with positive prices. Applied INSEE histories are saved in the browser when storage is available. Settings and personal CSV imports last for the session. Indicators exclude fees, taxes and distributed income.",
     "html.141": "About this adaptation",
-    "html.142": "This guide follows <cite>Tools for analysing a price series</cite> by Louis Tomczyk, source <code>tex/main.tex</code>, licensed under CC BY-SA 4.0. Formulas use no external dependencies so they remain readable offline.",
+    "html.142": "This guide follows <cite>Tools for analysing a price series</cite> by Louis Tomczyk, source <code>tex/main.tex</code>, licensed under Apache 2.0. Formulas use no external dependencies so they remain readable offline.",
     "html.143": "Several interpretations have been clarified: the MACD histogram is a difference, ADF does not validate RSI thresholds, and drawdown follows an always non-positive convention. The document’s unsourced crisis tables and numerical ranges are not reproduced; the examples above illustrate calculations.",
     "html.145": "Sources &amp; updates",
     "html.146": "Find a reference series, check its unit and retrieve the latest published observations.",
