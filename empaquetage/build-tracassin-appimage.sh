@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ══════════════════════════════════════════════════════════════════════════════
 #  build-tracassin-appimage.sh — Tracassin → une AppImage Linux portable.
-#  version 1.2.0 (2026-12-31) : Observatoire devient Tracassin ; collectes et réglages repris de l'ancien nom.
+#  version 1.2.1 (2026-12-31) : outils AppImage pris à des versions datées et épinglées (l'adresse « continuous » avait changé de contenu).
 #
 #  Usage : ./build-tracassin-appimage.sh                 # → dist/Tracassin-v<version>-x86_64.AppImage
 #          ./build-tracassin-appimage.sh --install       # + entrée de menu (sans root)
@@ -50,9 +50,13 @@ declare -A NW_SHA=(
   [normal]="1963d6dfa40eaeec11e8158fbf8787d765bb1ffd0dbab572433ccbc519c7d17d"
   [sdk]="340e7c6b9fdc0426b5a96fea0df5b93ad671b4e0544dc056fe3227e8b722292d"
 )
-AIRUNTIME_SHA="1cc49bcf1e2ccd593c379adb17c9f85a36d619088296504de95b1d06215aebbf"
-AIRUNTIME_URL="https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64"
-AITOOL_URL="https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
+# Versions datées, jamais « continuous », dont le contenu change ; mêmes noms et empreintes que la chaîne d'empaquetage.
+AIRUNTIME_NAME="runtime-x86_64-20251108"
+AIRUNTIME_SHA="2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d"
+AIRUNTIME_URL="https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64"
+AITOOL_NAME="appimagetool-1.9.1-x86_64.AppImage"
+AITOOL_SHA="ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0"
+AITOOL_URL="https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage"
 SHARED="${SHARED_PACKAGING:-}"
 CACHE="${CACHE:-$HERE/cache}"   # réglable, comme DIST : la console de la chaîne les veut hors du dépôt
 
@@ -80,7 +84,10 @@ case "$FLAVOR" in normal|sdk) ;; *) die "NW_FLAVOR=$FLAVOR inconnu (normal | sdk
 
 # Livraison dans Téléchargements : le dossier est cherché AVANT de compiler,
 # pour l'apprendre en une seconde. La variante sdk, de débogage, n'est jamais livrée.
-LIVRAISON_SH="${LIVRAISON_SH:-$(dirname "$ROOT")/chaine-empaquetage/packaging/livrer-telechargements.sh}"
+for voisine in chaine-empaquetage packaging-console; do
+  [ -n "${LIVRAISON_SH:-}" ] || [ ! -f "$(dirname "$ROOT")/$voisine/packaging/livrer-telechargements.sh" ] || LIVRAISON_SH="$(dirname "$ROOT")/$voisine/packaging/livrer-telechargements.sh"
+done
+LIVRAISON_SH="${LIVRAISON_SH:-$(dirname "$ROOT")/packaging-console/packaging/livrer-telechargements.sh}"
 LIVRER=0
 if [ "$FLAVOR" = "normal" ]; then
   if [ -f "$LIVRAISON_SH" ]; then
@@ -95,7 +102,7 @@ if [ "$FLAVOR" = "normal" ]; then
 fi
 
 # Un fichier : le premier cache existant, sinon téléchargé dans cache/.
-fetch(){ # nom, url, sha256 attendu (vide = non vérifié)
+fetch(){ # nom, url, sha256 attendu
   local name="$1" url="$2" sha="$3" found=""
   local dirs=("$CACHE"); [ -n "$SHARED" ] && dirs+=("$SHARED/cache" "$SHARED/tools")
   for dir in "${dirs[@]}"; do
@@ -105,14 +112,16 @@ fetch(){ # nom, url, sha256 attendu (vide = non vérifié)
     mkdir -p "$CACHE"
     echo "    téléchargement : $url" >&2
     curl -L --fail --progress-bar -o "$CACHE/$name.part" "$url" || { rm -f "$CACHE/$name.part"; die "téléchargement impossible : $url"; }
-    mv "$CACHE/$name.part" "$CACHE/$name"; found="$CACHE/$name"
+    found="$CACHE/$name.part"
   fi
-  if [ -n "$sha" ]; then
-    local got; got="$(sha256sum "$found" | awk '{print $1}')"
-    [ "$got" = "$sha" ] || die "empreinte inattendue pour $found
+  local got; got="$(sha256sum "$found" | awk '{print $1}')"
+  if [ "$got" != "$sha" ]; then
+    [ "$found" != "$CACHE/$name.part" ] || rm -f "$found"      # un mauvais téléchargement ne reste pas
+    die "empreinte inattendue pour $name
     attendu : $sha
     obtenu  : $got"
   fi
+  [ "$found" != "$CACHE/$name.part" ] || { mv "$found" "$CACHE/$name"; found="$CACHE/$name"; }
   printf '%s' "$found"
 }
 
@@ -129,8 +138,8 @@ python3 -B "$ROOT/tools/integrer_version.py" --check \
 say "Runtimes (NW.js $NW_VERSION $FLAVOR, AppImage type-2, appimagetool)"
 if [ "$FLAVOR" = "sdk" ]; then NWPKG="nwjs-sdk-${NW_VERSION}-linux-x64"; else NWPKG="nwjs-${NW_VERSION}-linux-x64"; fi
 NWTAR="$(fetch "$NWPKG.tar.gz" "https://dl.nwjs.io/${NW_VERSION}/$NWPKG.tar.gz" "${NW_SHA[$FLAVOR]}")"
-AIRUNTIME="$(fetch appimage-runtime-x86_64 "$AIRUNTIME_URL" "$AIRUNTIME_SHA")"
-AITOOL="$(fetch appimagetool-x86_64.AppImage "$AITOOL_URL" "")"
+AIRUNTIME="$(fetch "$AIRUNTIME_NAME" "$AIRUNTIME_URL" "$AIRUNTIME_SHA")"
+AITOOL="$(fetch "$AITOOL_NAME" "$AITOOL_URL" "$AITOOL_SHA")"
 [ -x "$AITOOL" ] || chmod +x "$AITOOL"
 echo "    $NWTAR"; echo "    $AIRUNTIME"; echo "    $AITOOL"
 

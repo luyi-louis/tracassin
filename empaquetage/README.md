@@ -33,7 +33,7 @@ seulement ; `tools/integrer_version.py` la recopie dans la page. `NW_FLAVOR=sdk`
 Le script refuse de construire si `Tracassin.html` n'intègre pas la dernière
 collecte (`tools/integrer_cours.py --check`), les traductions courantes ou la version.
 
-NW.js v0.113.0 et le runtime AppImage type-2 sont épinglés par empreinte
+NW.js v0.113.0, appimagetool et le runtime AppImage type-2 sont épinglés par empreinte
 SHA-256. Ils sont téléchargés une fois dans `empaquetage/cache/`, ou lus dans
 `$SHARED_PACKAGING/cache` si cette variable désigne un cache existant (des liens
 symboliques posés dans `empaquetage/cache/` font aussi l’affaire). Les livrables
