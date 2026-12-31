@@ -3,7 +3,7 @@
   "locale": "fr-FR",
   "direction": "ltr",
   "messages": {
-    "html.001": "Observatoire — Analyse des cours",
+    "html.001": "Tracassin — Analyse des cours",
     "html.002": "↑ Importer un CSV",
     "html.004": "Méthode de calcul",
     "html.005": "Sources &amp; mise à jour",

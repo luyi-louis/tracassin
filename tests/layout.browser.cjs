@@ -6,7 +6,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=requi
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1200}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>localStorage.setItem('observatoire.tour','seen'));
-  await page.goto(pathToFileURL(path.join(__dirname,'..','src','Observatoire.html')).href);
+  await page.goto(pathToFileURL(path.join(__dirname,'..','src','Tracassin.html')).href);
   await page.locator('#price .plot-frame').waitFor();
   assert.equal(await page.locator('#seriesSelect').inputValue(),'usgs_or');
   assert.equal(await page.locator('#start').inputValue(),'1900');

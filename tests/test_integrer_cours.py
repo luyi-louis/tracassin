@@ -24,14 +24,14 @@ class EmbedTests(unittest.TestCase):
     def test_rebuild_is_idempotent(self):
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp) / 'page.html'
-            copy.write_text((ROOT / 'src/Observatoire.html').read_text(encoding='utf-8'), encoding='utf-8')
+            copy.write_text((ROOT / 'src/Tracassin.html').read_text(encoding='utf-8'), encoding='utf-8')
             before = copy.read_bytes()
             module.build(html_path=copy)
             self.assertEqual(copy.read_bytes(), before)
 
     def test_meta_matches_page_install_history(self):
         p = package()
-        line = next(l for l in (ROOT / 'src/Observatoire.html').read_text(encoding='utf-8').split('\n')
+        line = next(l for l in (ROOT / 'src/Tracassin.html').read_text(encoding='utf-8').split('\n')
                     if l.startswith('const META='))
         meta = json.loads(line[len('const META='):-1])
         self.assertEqual(meta['or']['retrievedAt'], p['retrievedAt'])

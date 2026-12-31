@@ -1,5 +1,5 @@
 path	needed_to	role
-src/Observatoire.html	run	the application, standalone
+src/Tracassin.html	run	the application, standalone
 src/actualiser_cours.py	run	local collector, serves the page
 src/data/mises_a_jour/historique_complet.json	run	history the collector starts from
 src/locales/en.json	build	texts embedded in the page
@@ -8,7 +8,7 @@ src/locales/ru.json	build	texts embedded in the page
 tools/integrer_cours.py	build	embed the prices and the texts, and check them
 tools/integrer_traductions.py	build	embed the prices and the texts, and check them
 tools/integrer_version.py	build	embed the prices and the texts, and check them
-empaquetage/build-observatoire-appimage.sh	build	AppImage recipe; holds the version
+empaquetage/build-tracassin-appimage.sh	build	AppImage recipe; holds the version
 empaquetage/app-manifest.json	build	window of the AppImage
 empaquetage/lanceur.html	build	first page of the window
 empaquetage/gen-icone.py	build	icon

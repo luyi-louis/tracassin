@@ -1,4 +1,4 @@
-# Règles pour les agents — Observatoire
+# Règles pour les agents — Tracassin
 
 Application HTML autonome d’analyse de cours. Dépôt **public** : tout ce qui est suivi par git est publié.
 
@@ -20,13 +20,15 @@ Racine fermée : `AGENTS.md`, `README.md`, `project.json`, `.gitignore`, et des 
 
 ## La page
 
-- `src/Observatoire.html` porte tout : style, code, textes, données. Aucune ressource distante, aucun `<script src>`.
+- `src/Tracassin.html` porte tout : style, code, textes, données. Aucune ressource distante, aucun `<script src>`.
 - Trois zones sont écrites par les outils, jamais à la main :
   - cours : `src/data/mises_a_jour/historique_complet.json` → `tools/integrer_cours.py` ;
   - textes : `src/locales/*.json`, trois langues ensemble → `tools/integrer_traductions.py` ;
-  - version : `PRODUCT_VERSION` de `empaquetage/build-observatoire-appimage.sh`, seule source → `tools/integrer_version.py`.
+  - version : `PRODUCT_VERSION` de `empaquetage/build-tracassin-appimage.sh`, seule source → `tools/integrer_version.py`.
 - `src/actualiser_cours.py` cherche la page à côté de lui : l’AppImage les range dans le même dossier.
-- Clés du navigateur à ne pas renommer : `observatoire.theme`, `.language`, `.history.v1`, `.side`, `.tour`.
+- L’application s’appelait Observatoire jusqu’à la 0.5.0. Gardent l’ancien nom, à ne pas renommer (réglages et collectes déjà
+  enregistrés) : les clés du navigateur `observatoire.theme`, `.language`, `.history.v1`, `.side`, `.tour`, le format
+  `observatoire-insee-v1` et l’en-tête `X-Observatoire`. Les documents des versions passées aussi.
 
 ## Le style
 

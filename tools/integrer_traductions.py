@@ -61,7 +61,7 @@ def validate_catalogues(directory):
     # French first; all additional languages appear automatically in the selector.
     return {code:catalogues[code] for code in ['fr','en',*sorted(catalogues.keys()-{'fr','en'})]}
 
-def build(html_path=ROOT/'src'/'Observatoire.html', directory=ROOT/'src'/'locales', check=False):
+def build(html_path=ROOT/'src'/'Tracassin.html', directory=ROOT/'src'/'locales', check=False):
     catalogues = validate_catalogues(directory)
     html = html_path.read_text(encoding='utf-8')
     if html.count(START)!=1 or html.count(END)!=1:

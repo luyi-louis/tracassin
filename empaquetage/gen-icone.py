@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Icône de l'Observatoire : une courbe de cours en cercles, comme dans l'application.
+"""Icône de Tracassin : une courbe de cours en cercles, comme dans l'application.
 
 Usage : python3 gen-icone.py DOSSIER   → DOSSIER/icon-256.png et icon-512.png
 Rendu suréchantillonné puis réduit (LANCZOS) ; déterministe, sans police ni réseau.

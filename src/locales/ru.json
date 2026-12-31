@@ -3,7 +3,7 @@
   "locale": "ru-RU",
   "direction": "ltr",
   "messages": {
-    "html.001": "Observatoire — Анализ цен",
+    "html.001": "Tracassin — Анализ цен",
     "html.002": "↑ Импорт CSV",
     "html.004": "Методика расчёта",
     "html.005": "Источники и обновление",

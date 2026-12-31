@@ -23,7 +23,7 @@ SOURCES = {
     'cuivre': {'id': '010002052', 'name': 'Cuivre', 'unit': 'USD / tonne', 'sourceUnit': 'USD', 'factor': 1, 'term': 'cuivre'},
 }
 MAX_BYTES = 10_000_000
-USER_AGENT = 'Observatoire-local/1.0 (monthly data research)'
+USER_AGENT = 'Tracassin-local/1.0 (monthly data research)'
 
 # Bitcoin: no statistical agency publishes it. Bitstamp's public market API gives daily BTC/USD candles
 # since 2011-08-18; one month = arithmetic mean of the daily closes (00:00 UTC) of a complete calendar month.
@@ -274,8 +274,8 @@ def serve(port, directory):
         def do_GET(self):
             if not self.valid_host():
                 return self.reply(403, {'error': 'Hôte non autorisé.'})
-            if self.path in ('/', '/Observatoire.html'):
-                return self.reply(200, (ROOT/'Observatoire.html').read_bytes(), 'text/html; charset=utf-8')
+            if self.path in ('/', '/Tracassin.html'):
+                return self.reply(200, (ROOT/'Tracassin.html').read_bytes(), 'text/html; charset=utf-8')
             self.reply(404, {'error': 'Ressource inconnue.'})
 
         def do_POST(self):

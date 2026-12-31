@@ -66,7 +66,7 @@ def js_literal(value):
             .replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
 
 
-def build(html_path=ROOT / 'src' / 'Observatoire.html',
+def build(html_path=ROOT / 'src' / 'Tracassin.html',
           source=ROOT / 'src' / 'data' / 'mises_a_jour' / 'historique_complet.json', check=False):
     package = validate(json.loads(Path(source).read_text(encoding='utf-8')))
     data, meta = {}, {}

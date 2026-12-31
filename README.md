@@ -1,4 +1,7 @@
-# Observatoire
+# Tracassin
+
+*Observatoire jusqu’à la version 0.5.0.* Tracassin est un des noms français du nain de Grimm, celui qui file la paille en or
+et dont il faut deviner le nom.
 
 Application HTML autonome : historiques de l’or, de l’argent, du cuivre, du pétrole et du bitcoin, ratio entre deux
 d’entre eux, indicateurs et graphes scientifiques. Hors ligne, sans installation. Français, anglais, russe ; thème
@@ -16,13 +19,13 @@ clair ou sombre.
 
 Aucun lanceur (« no launcher ») : la page s’ouvre telle quelle.
 
-- **Navigateur** : [télécharger le projet](https://github.com/luyi-louis/observatoire/archive/refs/heads/main.zip),
-  décompresser, ouvrir [src/Observatoire.html](src/Observatoire.html).
+- **Navigateur** : [télécharger le projet](https://github.com/luyi-louis/tracassin/archive/refs/heads/main.zip),
+  décompresser, ouvrir [src/Tracassin.html](src/Tracassin.html).
 - **Avec la collecte INSEE et Bitstamp** : `python3 src/actualiser_cours.py --serve`, puis <http://127.0.0.1:8765>.
 - **Premier lancement** : une visite guidée s’ouvre ; elle se relance depuis la page Aide.
-- **AppImage Linux** : `empaquetage/build-observatoire-appimage.sh` ([détails](empaquetage/README.md)).
+- **AppImage Linux** : `empaquetage/build-tracassin-appimage.sh` ([détails](empaquetage/README.md)).
 
-[Tutoriel en diapositives](docs/studies/tutorial-v0.5.0.html), à télécharger puis ouvrir dans un navigateur.
+[Tutoriel en diapositives](docs/studies/tutorial-v0.6.0.html), à télécharger puis ouvrir dans un navigateur.
 
 ## Contenu
 
@@ -50,13 +53,14 @@ Aucun lanceur (« no launcher ») : la page s’ouvre telle quelle.
 
 ## L’ensemble
 
-Observatoire a été monté avec des agents de code, selon un manuel que j’ai écrit au fur et à mesure :
+Tracassin a été monté avec des agents de code, selon un manuel que j’ai écrit au fur et à mesure :
 [*Conduite agentique*](https://github.com/luyi-louis/conduite-agentique), un livre gratuit. Le même manuel a servi à d’autres
 projets, à disposition eux aussi : [la liste est là](https://github.com/luyi-louis/conduite-agentique#ce-quil-a-servi-à-faire).
 
 ## Citer
 
-Toutes les versions : [doi.org/10.5281/zenodo.17408896](https://doi.org/10.5281/zenodo.17408896).
+Toutes les versions : [doi.org/10.5281/zenodo.17408896](https://doi.org/10.5281/zenodo.17408896), sous l’ancien nom
+jusqu’à la 0.5.0.
 
 ## Attribution
 

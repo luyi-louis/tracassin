@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist Tracassin 0.6.0</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --ink: #1b2a41;
+  --muted: #56667e;
+  --line: #d6dde7;
+  --accent: #2459b8;
+  --accent-soft: #e4ecfa;
+  --ok: #1d7f55;
+  --ok-soft: #e2f3ea;
+  --warn-soft: #fbf1dc;
+  --warn-ink: #7a5208;
+  --font-text: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, "SFMono-Regular", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151d; --surface: #18202b; --ink: #e3e8f0; --muted: #9ba8bb; --line: #2a3445;
+    --accent: #7aa5f2; --accent-soft: #1d2b45; --ok: #57c595; --ok-soft: #173326;
+    --warn-soft: #33290f; --warn-ink: #e9c46a; color-scheme: dark;
+  }
+}
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 1.5;
+  margin: 0; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+:root[data-theme="dark"] {
+  --bg: #10151d; --surface: #18202b; --ink: #e3e8f0; --muted: #9ba8bb; --line: #2a3445;
+  --accent: #7aa5f2; --accent-soft: #1d2b45; --ok: #57c595; --ok-soft: #173326;
+  --warn-soft: #33290f; --warn-ink: #e9c46a; color-scheme: dark;
+}
+.page { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1, h2 { text-wrap: balance; margin: 0; }
+h1 { font-size: 1.6rem; font-weight: 650; letter-spacing: -0.01em; }
+h2 { font-size: 1.08rem; font-weight: 650; }
+p { margin: 0; }
+.mono { font-family: var(--font-mono); font-size: 0.9em; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+
+header { display: flex; flex-direction: column; gap: 10px; }
+.sub { color: var(--muted); max-width: 65ch; }
+.progress { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 4px; }
+.bar { flex: 1 1 240px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 0; }
+.bar span { display: block; height: 100%; width: 0; background: var(--ok); transition: width .25s ease; }
+.count { font-variant-numeric: tabular-nums; font-weight: 600; }
+button {
+  font: inherit; font-size: 0.88rem; color: var(--accent); background: transparent; border: 1px solid var(--line);
+  border-radius: 4px; padding: 5px 12px; cursor: pointer;
+}
+button:hover { background: var(--accent-soft); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.armed { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.ticket-head { display: flex; flex-direction: column; gap: 6px; }
+.ticket-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.ticket-id { color: var(--muted); }
+.where { display: inline-block; font-size: 0.8rem; padding: 1px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ask { color: var(--muted); max-width: 70ch; }
+.state { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.state.done { color: var(--ok); }
+
+ul.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+ul.checks li { border-bottom: 1px solid var(--line); }
+ul.checks li:last-child { border-bottom: 0; }
+label.item { display: grid; grid-template-columns: 22px 1fr; gap: 2px 12px; padding: 10px 4px; cursor: pointer; border-radius: 4px; }
+label.item:hover { background: var(--accent-soft); }
+label.item input { grid-row: span 2; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ok); cursor: pointer; }
+.geste { font-weight: 600; min-width: 0; }
+.attendu { color: var(--muted); min-width: 0; }
+.attendu::before { content: "→ "; }
+label.item:has(input:checked) { background: var(--ok-soft); }
+label.item:has(input:checked) .geste { color: var(--ok); }
+h3 { font-size: 0.92rem; font-weight: 650; margin: 4px 0 0; color: var(--muted); }
+
+.note { background: var(--warn-soft); color: var(--warn-ink); border-radius: 6px; padding: 12px 16px; }
+.plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+.plain li::marker { color: var(--line); }
+footer { color: var(--muted); font-size: 0.86rem; max-width: 65ch; }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="eyebrow">Tracassin · version 0.6.0 · 31/12/2026</span>
+    <h1>Checklist de test</h1>
+    <p class="sub">Votre demande : « changer le nom de "observatoire" […] (y compris dans le dossier projet) », puis « go pour "tracassin"! ».</p>
+    <p class="sub">Lancer : « Tracassin » dans le menu d’Ubuntu. La version s’affiche sous le nom, en haut à gauche.</p>
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+      <span class="count" id="count" aria-live="polite">0 sur 5 vérifiés</span>
+      <button id="reset" type="button">Tout décocher</button>
+    </div>
+  </header>
+
+  <section class="card" data-group>
+    <div class="ticket-head">
+      <div class="ticket-line"><span class="ticket-id">Demande du 31/12/2026 · Tracassin</span><span class="state" data-state></span></div>
+      <h2>Le nouveau nom</h2>
+      <p><span class="where">Menu d’Ubuntu, fenêtre</span></p>
+      <p class="ask">« changer le nom […] ». L’application, son raccourci, son dossier et son dépôt GitHub s’appellent Tracassin.</p>
+    </div>
+    <ul class="checks">
+      <li><label class="item"><input type="checkbox" id="c1"><span class="geste">Touche Super, tapez « Tracassin », ouvrez</span><span class="attendu">La fenêtre s’ouvre ; « Tracassin » et 0.6.0 en haut à gauche ; l’icône est la même</span></label></li>
+      <li><label class="item"><input type="checkbox" id="c2"><span class="geste">Touche Super, tapez « Observatoire »</span><span class="attendu">L’ancienne application n’est plus proposée</span></label></li>
+    </ul>
+  </section>
+
+  <section class="card" data-group>
+    <div class="ticket-head">
+      <div class="ticket-line"><span class="ticket-id">Demande du 31/12/2026 · Tracassin</span><span class="state" data-state></span></div>
+      <h2>Vos réglages et vos collectes</h2>
+      <p><span class="where">Premier lancement de la 0.6.0</span></p>
+      <p class="ask">Rangés jusqu’ici sous l’ancien nom : copiés au premier lancement, l’original est gardé.</p>
+    </div>
+    <ul class="checks">
+      <li><label class="item"><input type="checkbox" id="c3"><span class="geste">Regardez la langue, le thème et la barre latérale</span><span class="attendu">Comme vous les aviez laissés dans la 0.5.0</span></label></li>
+      <li><label class="item"><input type="checkbox" id="c4"><span class="geste">Page « Sources &amp; mise à jour »</span><span class="attendu">Votre dernière collecte est là</span></label></li>
+      <li><label class="item"><input type="checkbox" id="c5"><span class="geste">« Rechercher les dernières données »</span><span class="attendu">Une collecte est proposée, puis appliquée ; demande Internet</span></label></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Rien à tester à la main</h2>
+    <ul class="plain">
+      <li>Calculs, graphes, visite guidée et traductions : inchangés, rejoués par les essais automatiques.</li>
+      <li>Le diaporama du tutoriel est refait sous le nouveau nom : docs/studies/tutorial-v0.6.0.html.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Connu</h2>
+    <ul class="plain">
+      <li>La fiche Zenodo garde l’ancien nom pour les versions déjà déposées.</li>
+      <li>Les documents des versions passées gardent l’ancien nom.</li>
+      <li>Pas de bouton Report : l’application n’est pas reliée au système de tickets.</li>
+    </ul>
+  </section>
+</div>
+<script>
+const KEY='tracassin.checklist.0.6.0',boxes=[...document.querySelectorAll('input[type="checkbox"]')],reset=document.getElementById('reset');
+let kept={};try{kept=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+function show(){
+  const done=boxes.filter(b=>b.checked).length;
+  document.getElementById('count').textContent=done+' sur '+boxes.length+' vérifiés';
+  document.getElementById('bar').style.width=100*done/boxes.length+'%';
+  for(const g of document.querySelectorAll('[data-group]')){const all=[...g.querySelectorAll('input')],n=all.filter(b=>b.checked).length,s=g.querySelector('[data-state]');s.textContent=n+' / '+all.length;s.classList.toggle('done',n===all.length)}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(boxes.map(b=>[b.id,b.checked]))))}catch{}show()}
+for(const b of boxes){b.checked=!!kept[b.id];b.onchange=save}
+reset.onclick=()=>{for(const b of boxes)b.checked=false;save()};
+show();
+</script>
+</body>
+</html>

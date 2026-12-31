@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ================================================================================
-  Tutorial slides of Observatoire — tools/build-tutorial.py
+  Tutorial slides of Tracassin — tools/build-tutorial.py
 ================================================================================
 
 METADATA
@@ -14,7 +14,7 @@ License : CC BY-SA 4.0
 SUMMARY
 --------------------------------------------------------------------------------
   Writes docs/studies/tutorial-v<version>.html: the French tutorial, one
-  standalone file of slides. The pictures are taken from src/Observatoire.html in
+  standalone file of slides. The pictures are taken from src/Tracassin.html in
   a browser, and every figure of the texts is read there: nothing is retyped.
 
 USAGE
@@ -35,7 +35,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DOI = '10.5281/zenodo.17408896'  # every version of the Zenodo record
-REPOSITORY = 'https://github.com/luyi-louis/observatoire'
+REPOSITORY = 'https://github.com/luyi-louis/tracassin'
 
 STYLE = '''
 *{box-sizing:border-box}
@@ -92,7 +92,7 @@ def shoot(browser):
     """The pictures (data addresses), the marks of the first one, and the facts."""
     page = browser.new_page(viewport={'width': 1440, 'height': 900}, device_scale_factor=1.5)
     page.add_init_script("localStorage.setItem('observatoire.theme','light');localStorage.setItem('observatoire.language','fr')")
-    page.goto((ROOT / 'src' / 'Observatoire.html').as_uri())
+    page.goto((ROOT / 'src' / 'Tracassin.html').as_uri())
     blank, pictures = browser.new_page(), {}
 
     def keep(name, target=None):
@@ -151,10 +151,10 @@ def slides(pic, marks, f):
                    for s in f['sources'])
     start, end = month(f['start']), month(f['end'])
     return [
-        ('title', f'''<div><h1>Observatoire</h1><p>Lire les cours de l’or, de l’argent, du cuivre, du pétrole et du bitcoin.</p>
+        ('title', f'''<div><h1>Tracassin</h1><p>Lire les cours de l’or, de l’argent, du cuivre, du pétrole et du bitcoin.</p>
           <p class="dim">Tutoriel · version {f["version"]}<br>Louis Tomczyk</p></div><img src="{pic["price"]}" alt="Cours de l’or, moyennes mobiles et bandes de Bollinger">'''),
         ('', f'''<h2>Trois façons d’ouvrir l’application</h2><div class="cards">
-          <div><h3>Dans un navigateur</h3><p>Double-clic sur <code>Observatoire.html</code>.</p><p>Windows, macOS, Linux. Rien à installer, aucune connexion.</p></div>
+          <div><h3>Dans un navigateur</h3><p>Double-clic sur <code>Tracassin.html</code>.</p><p>Windows, macOS, Linux. Rien à installer, aucune connexion.</p></div>
           <div><h3>AppImage Linux</h3><p>Rendre le fichier exécutable (Propriétés), puis double-clic.</p><p>Avec Python 3.9 ou plus, elle peut aussi récupérer les derniers cours.</p></div>
           <div><h3>Page et collecte</h3><p>Dans le dossier des sources :</p><p><code style="font-size:15px">python3 src/actualiser_cours.py<br>--serve</code></p><p>puis ouvrir <code>http://127.0.0.1:8765</code>.</p></div></div>
           <p style="margin-top:34px">Français, anglais ou russe, thème clair ou sombre : page <b>Réglages</b>.</p>'''),
@@ -198,7 +198,7 @@ def slides(pic, marks, f):
           <p><b>Ces indicateurs décrivent le passé.</b> Aucun ne prédit un cours ; rien ici n’est un conseil d’investissement.</p>'''),
         ('', f'''<h2>Pour aller plus loin</h2><ul><li><b>Aide</b> : une fiche par indicateur, ouverte aussi par le <b>?</b> de chaque graphe.</li>
           <li><b>Méthode de calcul</b> : formules, exemples chiffrés, conventions.</li><li><b>Rechercher…</b> : une série, une page ou une notion.</li></ul>
-          <h2 style="margin-top:34px">Citer</h2><p>Tomczyk, L. (2026). <i>Observatoire — outils d’analyse de cours financier</i> (version {f["version"]}). Zenodo. <a href="https://doi.org/{DOI}">doi.org/{DOI}</a></p>
+          <h2 style="margin-top:34px">Citer</h2><p>Tomczyk, L. (2026). <i>Tracassin (auparavant Observatoire) — outils d’analyse de cours financier</i> (version {f["version"]}). Zenodo. <a href="https://doi.org/{DOI}">doi.org/{DOI}</a></p>
           <p>Code : <a href="{REPOSITORY}">{REPOSITORY.removeprefix("https://")}</a></p>'''),
     ]
 
@@ -209,11 +209,11 @@ def main():
         pictures, marks, facts = shoot(browser)
         browser.close()
     content = slides(pictures, marks, facts)
-    body = '\n'.join(f'<section class="slide {kind}">{text}<p class="foot">Observatoire {facts["version"]} · {i} / {len(content)}</p></section>'
+    body = '\n'.join(f'<section class="slide {kind}">{text}<p class="foot">Tracassin {facts["version"]} · {i} / {len(content)}</p></section>'
                      for i, (kind, text) in enumerate(content, 1))
     target = ROOT / 'docs' / 'studies' / f'tutorial-v{facts["version"]}.html'
     target.write_text(f'''<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Observatoire {facts["version"]} — tutoriel</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tracassin {facts["version"]} — tutoriel</title>
 <style>{STYLE}</style></head><body>
 {body}
 <nav aria-label="Diapositives"><button id="prev" aria-label="Précédente">‹</button><button id="next" aria-label="Suivante">›</button></nav>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ================================================================================
-  The single test entry of Observatoire — tests/run.py
+  The single test entry of Tracassin — tests/run.py
 ================================================================================
 
 METADATA
@@ -59,7 +59,7 @@ def missing(path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Run the tests of Observatoire.')
+    parser = argparse.ArgumentParser(description='Run the tests of Tracassin.')
     parser.add_argument('--list', action='store_true', help='print the files, run nothing')
     parser.add_argument('--only', metavar='FILE', help='run one file')
     args = parser.parse_args()

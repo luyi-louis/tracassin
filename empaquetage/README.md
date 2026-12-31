@@ -1,15 +1,15 @@
 # AppImage Linux
 
 Un seul fichier, sans installation ni droits administrateur : une fenêtre
-NW.js qui affiche `src/Observatoire.html`.
+NW.js qui affiche `src/Tracassin.html`.
 
 ```bash
-./empaquetage/build-observatoire-appimage.sh             # → empaquetage/dist/Observatoire-v0.5.0-x86_64.AppImage
-./empaquetage/build-observatoire-appimage.sh --install   # + entrée dans le menu des applications
-./empaquetage/build-observatoire-appimage.sh --uninstall # retire l'entrée (garde les collectes)
+./empaquetage/build-tracassin-appimage.sh             # → empaquetage/dist/Tracassin-v0.6.0-x86_64.AppImage
+./empaquetage/build-tracassin-appimage.sh --install   # + entrée dans le menu des applications
+./empaquetage/build-tracassin-appimage.sh --uninstall # retire l'entrée (garde les collectes)
 ```
 
-`PRODUCT_VERSION=0.5.0` change la version du livrable, écrite dans le script
+`PRODUCT_VERSION=0.6.0` change la version du livrable, écrite dans le script
 seulement ; `tools/integrer_version.py` la recopie dans la page. `NW_FLAVOR=sdk` construit une variante avec DevTools, nommée
 `…-sdk-…`, qui sert uniquement aux vérifications automatiques.
 
@@ -20,16 +20,17 @@ seulement ; `tools/integrer_version.py` la recopie dans la page. `NW_FLAVOR=sdk`
    (8766 à 8769 si ce port est pris), puis la fenêtre ouvre la page servie par
    lui : le bouton **Rechercher les dernières données** fonctionne.
 2. Les collectes sont écrites hors de l'image, qui est en lecture seule :
-   `~/.local/share/observatoire/mises_a_jour/` (ou `$XDG_DATA_HOME/observatoire/`).
+   `~/.local/share/tracassin/mises_a_jour/` (ou `$XDG_DATA_HOME/tracassin/`).
    Le premier lancement y copie l'historique embarqué ; chaque collecte s'y
-   fusionne ensuite, comme dans le dépôt. Journal : `serveur.log`, à côté.
+   fusionne ensuite, comme dans le dépôt. Journal : `serveur.log`, à côté. Les collectes et les réglages
+   d'Observatoire, l'ancien nom (jusqu'à la 0.5.0), sont copiés une fois ; l'original reste.
 3. Sans `python3`, la fenêtre ouvre la copie embarquée hors ligne : historiques,
    calculs, exports et import d'une collecte JSON restent disponibles.
 4. À la fermeture de la fenêtre, le collecteur s'arrête.
 
 ## Construction
 
-Le script refuse de construire si `Observatoire.html` n'intègre pas la dernière
+Le script refuse de construire si `Tracassin.html` n'intègre pas la dernière
 collecte (`tools/integrer_cours.py --check`), les traductions courantes ou la version.
 
 NW.js v0.113.0 et le runtime AppImage type-2 sont épinglés par empreinte

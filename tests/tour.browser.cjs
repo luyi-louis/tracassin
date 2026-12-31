@@ -2,7 +2,7 @@
 // The guided tour: opens on a first visit, waits for each gesture, reads its figures from the page, never comes back alone.
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=require('node:assert/strict');
-const url=pathToFileURL(path.join(__dirname,'..','src','Observatoire.html')).href;
+const url=pathToFileURL(path.join(__dirname,'..','src','Tracassin.html')).href;
 const box=(p,id)=>p.evaluate(id=>{const r=document.getElementById(id).getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom}},id);
 async function settled(p,name,apart){
  await p.waitForTimeout(300);const size=p.viewportSize(),b=await box(p,'tour'),text=await p.locator('#tour').innerText();

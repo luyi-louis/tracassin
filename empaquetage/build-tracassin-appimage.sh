@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ══════════════════════════════════════════════════════════════════════════════
-#  build-observatoire-appimage.sh — Observatoire → une AppImage Linux portable.
-#  version 1.1.0 (2026-12-23)
+#  build-tracassin-appimage.sh — Tracassin → une AppImage Linux portable.
+#  version 1.2.0 (2026-12-31) : Observatoire devient Tracassin ; collectes et réglages repris de l'ancien nom.
 #
-#  Usage : ./build-observatoire-appimage.sh                 # → dist/Observatoire-v<version>-x86_64.AppImage
-#          ./build-observatoire-appimage.sh --install       # + entrée de menu (sans root)
-#          ./build-observatoire-appimage.sh --uninstall     # retire l'entrée de menu
-#          PRODUCT_VERSION=0.6.0 ./build-observatoire-appimage.sh
-#          NW_FLAVOR=sdk ./build-observatoire-appimage.sh   # avec DevTools, pour sonder
+#  Usage : ./build-tracassin-appimage.sh                 # → dist/Tracassin-v<version>-x86_64.AppImage
+#          ./build-tracassin-appimage.sh --install       # + entrée de menu (sans root)
+#          ./build-tracassin-appimage.sh --uninstall     # retire l'entrée de menu
+#          PRODUCT_VERSION=0.7.0 ./build-tracassin-appimage.sh
+#          NW_FLAVOR=sdk ./build-tracassin-appimage.sh   # avec DevTools, pour sonder
 #
 #  Livraison : l'AppImage livrable (saveur normal) est aussi COPIÉE dans le
 #  dossier Téléchargements (xdg-user-dir DOWNLOAD), par livrer-telechargements.sh
@@ -17,11 +17,11 @@
 #
 #  Chaîne NW.js classique (NW.js v0.113.0, runtime AppImage type-2 épinglé,
 #  --no-sandbox, StartupWMClass) : une fenêtre
-#  NW.js affiche Observatoire.html, déjà autonome. Une seule différence : le
+#  NW.js affiche Tracassin.html, déjà autonome. Une seule différence : le
 #  bouton de collecte INSEE a besoin du service Python local. AppRun le démarre
 #  donc avec le python3 du système (bibliothèque standard seulement), et écrit
 #  les collectes hors de l'image, en lecture seule :
-#      ${XDG_DATA_HOME:-~/.local/share}/observatoire/mises_a_jour/
+#      ${XDG_DATA_HOME:-~/.local/share}/tracassin/mises_a_jour/
 #  Sans python3 (≥ 3.9), la fenêtre ouvre la copie embarquée hors ligne : tous
 #  les historiques, calculs et exports restent disponibles, et l'import d'une
 #  collecte JSON aussi.
@@ -37,11 +37,11 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 DIST="${DIST:-$HERE/dist}"
-APPNAME="Observatoire"
-LOWER="observatoire"
+APPNAME="Tracassin"
+LOWER="tracassin"
 
 # La version du LIVRABLE : écrite ici seulement. tools/integrer_version.py la recopie dans la page.
-PRODUCT_VERSION="${PRODUCT_VERSION:-0.5.0}"
+PRODUCT_VERSION="${PRODUCT_VERSION:-0.6.0}"
 FLAVOR="${NW_FLAVOR:-normal}"
 NW_VERSION="v0.113.0"
 
@@ -59,7 +59,7 @@ CACHE="${CACHE:-$HERE/cache}"   # réglable, comme DIST : la console de la chaî
 BIN="$HOME/.local/bin"
 APPS="$HOME/.local/share/applications"
 ICONS="$HOME/.local/share/icons/hicolor/256x256/apps"
-USERDATA="${XDG_DATA_HOME:-$HOME/.local/share}/observatoire"
+USERDATA="${XDG_DATA_HOME:-$HOME/.local/share}/tracassin"
 
 say(){ printf '\n\033[1;32m▸ %s\033[0m\n' "$*"; }
 die(){ printf '\n\033[1;31m✗ %s\033[0m\n' "$*" >&2; exit 1; }
@@ -119,7 +119,7 @@ fetch(){ # nom, url, sha256 attendu (vide = non vérifié)
 # ── 0. La page livrée doit être cohérente avec ses sources ───────────────────
 say "Contrôle de la page"
 python3 -B "$ROOT/tools/integrer_cours.py" --check | tail -1 \
-  || die "Observatoire.html n'intègre pas la dernière collecte : lancer python3 tools/integrer_cours.py"
+  || die "Tracassin.html n'intègre pas la dernière collecte : lancer python3 tools/integrer_cours.py"
 python3 -B "$ROOT/tools/integrer_traductions.py" --check \
   || die "traductions non intégrées : lancer python3 tools/integrer_traductions.py"
 python3 -B "$ROOT/tools/integrer_version.py" --check \
@@ -143,10 +143,10 @@ python3 -B "$HERE/gen-icone.py" "$ART" >/dev/null
 say "package.nw"
 WORK="$DIST/_work-$FLAVOR"
 rm -rf "$WORK"; mkdir -p "$WORK/stage" "$WORK/nw"
-cp "$ROOT/src/Observatoire.html" "$HERE/lanceur.html" "$WORK/stage/"
+cp "$ROOT/src/Tracassin.html" "$HERE/lanceur.html" "$WORK/stage/"
 # PRODUCT_VERSION imposée : la page livrée affiche la version du livrable.
-sed -i "s/^const APP_VERSION='[^']*';\$/const APP_VERSION='$PRODUCT_VERSION';/" "$WORK/stage/Observatoire.html"
-grep -qx "const APP_VERSION='$PRODUCT_VERSION';" "$WORK/stage/Observatoire.html" || die "version absente de la page"
+sed -i "s/^const APP_VERSION='[^']*';\$/const APP_VERSION='$PRODUCT_VERSION';/" "$WORK/stage/Tracassin.html"
+grep -qx "const APP_VERSION='$PRODUCT_VERSION';" "$WORK/stage/Tracassin.html" || die "version absente de la page"
 cp "$ART/icon-256.png" "$WORK/stage/icon.png"
 python3 -B - "$HERE/app-manifest.json" "$WORK/stage/package.json" "$PRODUCT_VERSION" <<'PY'
 import json, sys
@@ -170,18 +170,25 @@ mv "$APPDIR/usr/bin/nw" "$APPDIR/usr/bin/$APPNAME"
 cp "$WORK/package.nw" "$APPDIR/usr/bin/package.nw"
 printf '%s\n' "$PRODUCT_VERSION" > "$APPDIR/usr/bin/VERSION.txt"
 # Le service de collecte : la page qu'il sert, le collecteur et l'historique de départ.
-cp "$WORK/stage/Observatoire.html" "$ROOT/src/actualiser_cours.py" "$SHARE/"
+cp "$WORK/stage/Tracassin.html" "$ROOT/src/actualiser_cours.py" "$SHARE/"
 cp "$ROOT/src/data/mises_a_jour/historique_complet.json" "$SHARE/mises_a_jour/"
 cp "$ART/icon-256.png" "$APPDIR/${LOWER}.png"
 cp "$ART/icon-256.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/${LOWER}.png"
 
 cat > "$APPDIR/AppRun" <<EOF
 #!/bin/sh
-# Observatoire $PRODUCT_VERSION — démarre le collecteur INSEE local si python3 ≥ 3.9
+# Tracassin $PRODUCT_VERSION — démarre le collecteur INSEE local si python3 ≥ 3.9
 # est présent, puis la fenêtre NW.js ; arrête le collecteur à la fermeture.
 HERE="\$(dirname "\$(readlink -f "\$0")")"
 SHARE="\$HERE/usr/share/$LOWER"
 DATA="\${XDG_DATA_HOME:-\$HOME/.local/share}/$LOWER"
+# Jusqu'à la 0.5.0, l'application s'appelait Observatoire : collectes et réglages sont copiés une fois, l'original reste.
+OLD_DATA="\${XDG_DATA_HOME:-\$HOME/.local/share}/observatoire"
+CONF="\${XDG_CONFIG_HOME:-\$HOME/.config}"
+[ -d "\$DATA" ] || [ ! -d "\$OLD_DATA" ] || cp -a "\$OLD_DATA" "\$DATA" 2>/dev/null
+if [ ! -d "\$CONF/$LOWER" ] && [ -d "\$CONF/observatoire" ]; then
+  cp -a "\$CONF/observatoire" "\$CONF/$LOWER" 2>/dev/null; rm -f "\$CONF/$LOWER"/Singleton*
+fi
 SERVER_PID=""
 trap '[ -n "\$SERVER_PID" ] && kill "\$SERVER_PID" 2>/dev/null' EXIT INT TERM
 if command -v python3 >/dev/null 2>&1 && python3 -B -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null \\
@@ -199,11 +206,11 @@ if command -v python3 >/dev/null 2>&1 && python3 -B -c 'import sys; sys.exit(sys
     i=0
     while [ \$i -lt 50 ] && kill -0 "\$SERVER_PID" 2>/dev/null; do
       if python3 -B -c 'import socket,sys; socket.create_connection(("127.0.0.1", int(sys.argv[1])), .2).close()' "\$PORT" 2>/dev/null; then
-        OBSERVATOIRE_PORT="\$PORT"; export OBSERVATOIRE_PORT; break
+        TRACASSIN_PORT="\$PORT"; export TRACASSIN_PORT; break
       fi
       sleep 0.1; i=\$((i+1))
     done
-    [ -n "\${OBSERVATOIRE_PORT:-}" ] && break
+    [ -n "\${TRACASSIN_PORT:-}" ] && break
     kill "\$SERVER_PID" 2>/dev/null; SERVER_PID=""
   done
 fi
@@ -216,7 +223,7 @@ chmod +x "$APPDIR/AppRun"
 cat > "$APPDIR/${LOWER}.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Observatoire
+Name=Tracassin
 GenericName=Analyse des cours des matières premières
 Comment=Or, argent, cuivre et pétrole : historiques, moyennes mobiles, RSI, MACD, volatilité
 Exec=$APPNAME
@@ -257,12 +264,14 @@ if [ "$DO_INSTALL" = "1" ]; then
   say "Ajout au menu (sans root)"
   mkdir -p "$BIN" "$APPS" "$ICONS"
   install -m 755 "$OUT" "$BIN/${APPNAME}.AppImage"
+  # L'entrée de l'ancien nom, remplacée par celle-ci.
+  rm -f "$BIN/Observatoire.AppImage" "$APPS/observatoire.desktop" "$ICONS/observatoire.png"
   install -m 644 "$ART/icon-256.png" "$ICONS/${LOWER}.png"
   # Même entrée que celle de l'image, mais Exec vise la COPIE installée.
   cat >"$APPS/${LOWER}.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Observatoire
+Name=Tracassin
 GenericName=Analyse des cours des matières premières
 Comment=Or, argent, cuivre et pétrole : historiques, moyennes mobiles, RSI, MACD, volatilité
 Exec=$BIN/${APPNAME}.AppImage
@@ -275,6 +284,6 @@ Terminal=false
 EOF
   update-desktop-database "$APPS" >/dev/null 2>&1 || true
   gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1 || true
-  echo "  Installée : touche Super, puis « Observatoire »."
+  echo "  Installée : touche Super, puis « Tracassin »."
   echo "  Pour la retirer : $0 --uninstall"
 fi

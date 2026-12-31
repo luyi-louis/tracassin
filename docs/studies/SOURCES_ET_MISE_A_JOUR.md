@@ -105,7 +105,7 @@ Aucun scraper de pages LBMA, LME ou EIA n’est activé dans cette version. L’
 ## Validation
 
 ```bash
-node tests/observatoire.test.cjs
+node tests/tracassin.test.cjs
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 

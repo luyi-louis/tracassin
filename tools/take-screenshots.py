@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ================================================================================
-  Pictures of the README of Observatoire — tools/take-screenshots.py
+  Pictures of the README of Tracassin — tools/take-screenshots.py
 ================================================================================
 
 METADATA
@@ -13,7 +13,7 @@ License : CC BY-SA 4.0
 
 SUMMARY
 --------------------------------------------------------------------------------
-  Writes docs/studies/screenshots/*.png, taken from src/Observatoire.html in a
+  Writes docs/studies/screenshots/*.png, taken from src/Tracassin.html in a
   browser: French interface, public data of the page only.
 
 USAGE
@@ -50,7 +50,7 @@ def main():
             context.add_init_script("localStorage.setItem('observatoire.tour', 'done')")
             page = context.new_page()
             page.on('pageerror', lambda error, name=name: print(name, 'error:', error))
-            page.goto((ROOT / 'src' / 'Observatoire.html').as_uri())
+            page.goto((ROOT / 'src' / 'Tracassin.html').as_uri())
             page.wait_for_selector('#price .plot-frame')
             for gesture in gestures:
                 page.evaluate(gesture)

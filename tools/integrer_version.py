@@ -14,8 +14,8 @@ License : CC BY-SA 4.0
 SUMMARY
 --------------------------------------------------------------------------------
   The version has one source: PRODUCT_VERSION in
-  empaquetage/build-observatoire-appimage.sh. This tool copies it into the line
-  « const APP_VERSION » of src/Observatoire.html.
+  empaquetage/build-tracassin-appimage.sh. This tool copies it into the line
+  « const APP_VERSION » of src/Tracassin.html.
 
 USAGE
 --------------------------------------------------------------------------------
@@ -36,8 +36,8 @@ SOURCE = re.compile(r'^PRODUCT_VERSION="\$\{PRODUCT_VERSION:-(\d+\.\d+\.\d+)\}"$
 COPY = re.compile(r"^const APP_VERSION='([^']*)';$", re.M)
 
 
-def build(html_path=ROOT / 'src' / 'Observatoire.html',
-          recipe=ROOT / 'empaquetage' / 'build-observatoire-appimage.sh', check=False):
+def build(html_path=ROOT / 'src' / 'Tracassin.html',
+          recipe=ROOT / 'empaquetage' / 'build-tracassin-appimage.sh', check=False):
     versions = SOURCE.findall(Path(recipe).read_text(encoding='utf-8'))
     html = Path(html_path).read_text(encoding='utf-8')
     shown = COPY.findall(html)

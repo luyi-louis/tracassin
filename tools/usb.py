@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ================================================================================
-  USB folder of Observatoire — tools/usb.py
+  USB folder of Tracassin — tools/usb.py
 ================================================================================
 
 METADATA
@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    parser = argparse.ArgumentParser(description='USB folder of Observatoire.')
+    parser = argparse.ArgumentParser(description='USB folder of Tracassin.')
     parser.add_argument('command', nargs='?', choices=['refaire', 'quels'], default='refaire')
     parser.add_argument('--auto', action='store_true', help='called by a session hook: same as refaire')
     parser.add_argument('--check', action='store_true', help='read only; exit 0 when the folder is current')

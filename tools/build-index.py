@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ================================================================================
-  Index of the files needed to build and run Observatoire — tools/build-index.py
+  Index of the files needed to build and run Tracassin — tools/build-index.py
 ================================================================================
 
 METADATA
@@ -36,12 +36,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / 'docs' / 'build-index' / 'index.tsv'
 NEEDS = [
-    ('src/Observatoire.html', 'run', 'the application, standalone'),
+    ('src/Tracassin.html', 'run', 'the application, standalone'),
     ('src/actualiser_cours.py', 'run', 'local collector, serves the page'),
     ('src/data/mises_a_jour/historique_complet.json', 'run', 'history the collector starts from'),
     ('src/locales/*.json', 'build', 'texts embedded in the page'),
     ('tools/integrer_*.py', 'build', 'embed the prices and the texts, and check them'),
-    ('empaquetage/build-observatoire-appimage.sh', 'build', 'AppImage recipe; holds the version'),
+    ('empaquetage/build-tracassin-appimage.sh', 'build', 'AppImage recipe; holds the version'),
     ('empaquetage/app-manifest.json', 'build', 'window of the AppImage'),
     ('empaquetage/lanceur.html', 'build', 'first page of the window'),
     ('empaquetage/gen-icone.py', 'build', 'icon'),
@@ -59,7 +59,7 @@ def content():
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Index of the files needed to build and run Observatoire.')
+    parser = argparse.ArgumentParser(description='Index of the files needed to build and run Tracassin.')
     parser.add_argument('command', nargs='?', choices=['refaire', 'quels'], default='refaire')
     parser.add_argument('--auto', action='store_true', help='called by a session hook: same as refaire')
     parser.add_argument('--check', action='store_true', help='read only; exit 0 when the index is current')

@@ -2,7 +2,7 @@
 
 Le sélecteur **Langue / Language / Язык** de la page Réglages traduit toute l’interface en français, anglais ou russe, les guides pédagogiques, les sources, les attributs d’accessibilité, les messages applicatifs, les figures et leurs exports SVG. Il conserve les données, la période, les réglages et la page ouverte. La préférence est mémorisée localement lorsque le navigateur autorise le stockage.
 
-Les catalogues sont intégrés à `src/Observatoire.html` : le fichier reste autonome, sans connexion ni chargement JSON externe. Le serveur de collecte continue à servir ce même fichier.
+Les catalogues sont intégrés à `src/Tracassin.html` : le fichier reste autonome, sans connexion ni chargement JSON externe. Le serveur de collecte continue à servir ce même fichier.
 
 ## Ajouter une langue supplémentaire
 
@@ -53,8 +53,8 @@ python3 -B tests/run.py
 Le test DOM optionnel utilise jsdom 26 (uniquement pour le développement, aucune dépendance à l’exécution de l’application) :
 
 ```bash
-npm install --prefix /tmp/observatoire-i18n-test --ignore-scripts --no-audit --no-fund jsdom@26
-JSDOM_PATH=/tmp/observatoire-i18n-test/node_modules/jsdom python3 -B tests/run.py --only i18n.dom.cjs
+npm install --prefix /tmp/tracassin-i18n-test --ignore-scripts --no-audit --no-fund jsdom@26
+JSDOM_PATH=/tmp/tracassin-i18n-test/node_modules/jsdom python3 -B tests/run.py --only i18n.dom.cjs
 ```
 
 Il vérifie les basculements FR → EN → RU → FR, le guide ADF complet, les textes des figures et leur SVG exporté, les formats numériques, les erreurs déjà présentes, la prévisualisation et l’application des collectes, la conservation de l’état et une langue supplémentaire simulée. La langue simulée sert au test et n’est pas livrée comme traduction.

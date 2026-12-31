@@ -1,7 +1,7 @@
 // Optional DOM integration test: see src/locales/README.md.
 const {JSDOM}=require(process.env.JSDOM_PATH || 'jsdom');
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const html=fs.readFileSync(require('node:path').join(__dirname,'..','src','Observatoire.html'),'utf8');let blob;
+const html=fs.readFileSync(require('node:path').join(__dirname,'..','src','Tracassin.html'),'utf8');let blob;
 const dom=new JSDOM(html,{runScripts:'dangerously',url:'http://127.0.0.1:8765',beforeParse(w){
  w.ResizeObserver=class{observe(){}};Object.defineProperty(w.HTMLElement.prototype,'clientWidth',{get(){return 1120}});
  w.URL.createObjectURL=b=>{blob=b;return 'blob:test'};w.URL.revokeObjectURL=()=>{};w.Blob=Blob;

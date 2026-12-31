@@ -1,9 +1,9 @@
-// Exécution : node tests/observatoire.test.cjs
+// Exécution : node tests/tracassin.test.cjs
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const html = fs.readFileSync(path.join(__dirname, '..','src','Observatoire.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..','src','Tracassin.html'), 'utf8');
 const source = html.split('<script>')[1].split('</script>')[0];
 // Les fonctions sont testées indépendamment du navigateur.
 const context = vm.createContext({});
