@@ -41,7 +41,7 @@ APPNAME="Tracassin"
 LOWER="tracassin"
 
 # La version du LIVRABLE : écrite ici seulement. tools/integrer_version.py la recopie dans la page.
-PRODUCT_VERSION="${PRODUCT_VERSION:-0.6.0}"
+PRODUCT_VERSION="${PRODUCT_VERSION:-0.6.1}"
 FLAVOR="${NW_FLAVOR:-normal}"
 NW_VERSION="v0.113.0"
 
@@ -169,6 +169,7 @@ cp -r "$WORK/nw/$NWPKG/." "$APPDIR/usr/bin/"
 mv "$APPDIR/usr/bin/nw" "$APPDIR/usr/bin/$APPNAME"
 cp "$WORK/package.nw" "$APPDIR/usr/bin/package.nw"
 printf '%s\n' "$PRODUCT_VERSION" > "$APPDIR/usr/bin/VERSION.txt"
+cp "$ROOT/LICENSE" "$ROOT/NOTICE" "$SHARE/"
 # Le service de collecte : la page qu'il sert, le collecteur et l'historique de départ.
 cp "$WORK/stage/Tracassin.html" "$ROOT/src/actualiser_cours.py" "$SHARE/"
 cp "$ROOT/src/data/mises_a_jour/historique_complet.json" "$SHARE/mises_a_jour/"

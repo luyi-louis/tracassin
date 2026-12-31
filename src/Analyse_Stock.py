@@ -5,17 +5,7 @@
 #   Profile         : https://github.com/luyi-louis
 #   Version         : 1.1.1
 #   Date            : 2025-10-23
-#   License         : Creative Commons Attribution-ShareAlike 4.0 International
-#                       (CC BY-SA 4.0)
-#                       CAN:    commercial use - modify - distribute
-#                       CANNOT: apply legal terms or technological measures
-#                               that restrict others from doing anything the
-#                               license permits
-#                       MUST:   give appropriate credit - provide a link to the
-#                               license
-#                               indicate if changes were made - share alike
-#                               (same license)
-#                       NO:     warranty - liability
+#   License         : Apache License 2.0 (LICENSE, at the root)
 #
 # ----- CHANGELOG -----
 #   1.0.0 (2025-10-21) - Creation

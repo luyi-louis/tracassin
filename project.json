@@ -57,6 +57,10 @@
     {
       "name": "empaquetage",
       "reason": "AppImage recipe, run at this path by the Tracassin card of the Packaging console; moves with that console."
+    },
+    {
+      "name": "NOTICE",
+      "reason": "Goes with LICENSE (Apache 2.0): copyright, and what the licence does not cover."
     }
   ],
   "notes": "Code already under src/; level 1 because the recipe stays in empaquetage/. The repository has a public remote: sandbox/ is ignored by git (the user's rule of 23/12/2026), against PS-14. folder: the name a clone takes. level DEV: not in the ecosystem register."

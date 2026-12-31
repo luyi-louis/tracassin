@@ -9,7 +9,7 @@ METADATA
 Author  : ℓouis
 Version : v1.0
 Date    : 2026-12-28
-License : CC BY-SA 4.0
+License : Apache-2.0
 
 SUMMARY
 --------------------------------------------------------------------------------
