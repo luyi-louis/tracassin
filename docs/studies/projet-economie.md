@@ -90,6 +90,96 @@ Cette reprise ne devra pas être automatique : il faudra distinguer les
 textes poétiques, les intuitions ou prises de position, et les propositions
 qui peuvent être reformulées en hypothèses ou analyses argumentées.
 
+## Mode de conception et d'écriture : un travail en tandem
+
+Le manuscrit et les autres contenus du projet ne seront ni rédigés
+entièrement par l'auteur puis simplement corrigés par l'IA, ni produits
+entièrement par l'IA puis seulement relus par l'auteur. Le travail doit
+reposer sur une collaboration suivie, dans laquelle l'auteur et les agents
+contribuent activement à la réflexion, à l'organisation des idées et à
+l'écriture.
+
+L'auteur apportera notamment un corpus de réflexions personnelles, de
+textes antérieurs, de lectures, de notes de lecture et de documents de
+référence. L'IA devra aider à explorer et organiser ce matériau : repérer
+les thèmes, rapprocher les idées, faire apparaître les liens, les tensions,
+les contradictions et les questions encore ouvertes. Elle pourra contribuer
+à la cartographie des connaissances, notamment au moyen d'Obsidian, ainsi
+qu'à l'élaboration et à l'évolution du plan.
+
+Le plan ne devra donc pas être considéré comme fixé avant l'examen du
+corpus. Il émergera progressivement des matériaux disponibles, des
+discussions et des choix intellectuels effectués au cours du travail.
+L'écriture donnera lieu à des échanges prolongés : propositions de
+formulation, développements, exemples, formalisation de raisonnements,
+critiques et révisions pourront venir de l'un ou de l'autre.
+
+Cette collaboration devra préserver la distinction entre les idées et
+positions de l'auteur, les propositions formulées par l'IA, les hypothèses
+de travail et les résultats étayés par des sources ou des démonstrations.
+Il faudra, autant que possible, conserver la provenance des idées, leurs
+références, les objections rencontrées et les raisons de leur adoption,
+de leur modification ou de leur abandon. L'IA ne doit pas seulement aider
+à produire le contenu : elle doit contribuer à rendre intelligible le
+cheminement intellectuel qui a conduit à sa construction.
+
+### Organisation du corpus et des productions
+
+L'organisation du travail pourra distinguer trois ensembles complémentaires :
+
+- **Sources** : textes de l'auteur, documents lus, références extérieures,
+  notes et annotations de lecture.
+- **Documents de travail** : cartographies, fiches conceptuelles,
+  rapprochements, questions ouvertes, controverses, hypothèses et plans
+  provisoires.
+- **Productions** : chapitres, démonstrations, graphiques, simulateurs et
+  documents destinés aux lecteurs.
+
+Cette séparation devra faciliter la navigation dans le corpus et éviter
+qu'une proposition exploratoire ou générée au cours d'un échange soit
+confondue avec une position établie ou un résultat démontré. Obsidian est
+envisagé comme un outil possible pour cartographier et relier les notes ;
+son organisation concrète reste à définir.
+
+## Autres travaux antérieurs à examiner
+
+### « Confession d'un topain » — dépôt Mordicus
+
+Le dépôt GitHub **Mordicus** contient normalement un texte intitulé
+**« Confession d'un topain »**. Sa conclusion comporte notamment des
+remarques sur le système éducatif français et sur la constitution d'une
+caste intellectuelle. Ce texte constitue une formulation très condensée
+du point de vue de l'auteur sur ces questions et devra être retrouvé et
+examiné comme matériau de réflexion pour le projet.
+
+Il ne s'agit pas de reprendre automatiquement ses formulations ou ses
+conclusions, mais d'en extraire les idées, de les replacer dans leur
+contexte et, si elles sont pertinentes, de les discuter et de les
+développer.
+
+### Manuel de conduite agentique
+
+Le **manuel de conduite agentique** rassemble des principes importants
+sur la manière dont l'auteur écrit et conduit son travail avec des agents.
+Il pourra servir de référence méthodologique, notamment pour comprendre
+ses attentes en matière de rédaction, de collaboration et de structuration.
+Le document étant très volumineux, il ne devra pas être chargé ou parcouru
+intégralement sans besoin précis : ses principes pertinents seront à
+retrouver et à extraire de manière ciblée au moment opportun.
+
+### Cours sur le nombre d'or : exemple de pédagogie multicouche
+
+Un cours consacré au **nombre d'or**, conçu pour pouvoir s'adresser dans
+un même ensemble à des collégiens, des lycéens et des étudiants de
+première année de licence (L1), constitue un exemple concret de la
+pédagogie multicouche recherchée.
+
+Ce document devra être retrouvé, éventuellement dans les dépôts ou
+archives de l'auteur, puis étudié comme référence de méthode. Il pourra
+permettre d'examiner comment faire coexister plusieurs profondeurs
+d'explication dans un même contenu, sans construire des versions
+étanches destinées à des catégories de lecteurs séparées.
+
 ## Trois dimensions envisagées
 
 ### 1. Comprendre
@@ -192,6 +282,11 @@ de l'analyse financière.
   par des outils automatiques.
 - Séparation nette entre licence Apache 2.0 du logiciel et droits réservés
   du manuscrit.
+- Collaboration active entre l'auteur et l'IA, de la cartographie du corpus
+  jusqu'aux discussions, à la structuration et à l'écriture.
+- Distinction et traçabilité des sources, des positions de l'auteur, des
+  propositions de l'IA, des hypothèses et des résultats étayés.
+- Organisation séparée des sources, documents de travail et productions.
 - Outils au service de la compréhension, et non l'inverse.
 
 ## Points restant à définir
@@ -202,6 +297,11 @@ Restent notamment à préciser :
 - le public visé et les prérequis éventuels ;
 - le plan et le format du manuscrit ;
 - les textes économiques et sociologiques pertinents de *Manifeste du Réveil* ;
+- l'examen de « Confession d'un topain » dans le dépôt Mordicus ;
+- l'extraction ciblée des principes pertinents du manuel de conduite agentique ;
+- la recherche et l'étude du cours sur le nombre d'or comme exemple de pédagogie
+  multicouche ;
+- l'organisation du corpus et des notes, notamment avec Obsidian ;
 - les premiers mécanismes à modéliser ;
 - les besoins fonctionnels des simulateurs ;
 - l'organisation de l'interface et des différentes parties de Tracassin ;
