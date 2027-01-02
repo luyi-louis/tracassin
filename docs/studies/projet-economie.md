@@ -268,6 +268,42 @@ La réutilisation de briques existantes est à privilégier lorsqu'elle est
 pertinente, sans forcer toutes les notions économiques dans le cadre actuel
 de l'analyse financière.
 
+## Traçabilité des contributions humaines et de l'IA
+
+La collaboration entre l'auteur et les outils d'IA devra faire l'objet d'une
+traçabilité explicite. Une discussion du 2 janvier 2027 a notamment fait
+émerger la nécessité de distinguer la provenance rédactionnelle des contenus
+et l'origine intellectuelle des idées, choix et orientations qui les
+structurent.
+
+Un contenu peut être entièrement rédigé ou implémenté par IA tout en
+formalisant des idées, des décisions ou des choix méthodologiques proposés
+par l'auteur. À l'inverse, une proposition initialement formulée par IA
+peut être examinée puis retenue par l'auteur. La rédaction, l'origine de
+l'idée, la construction du raisonnement et la vérification doivent donc
+être documentées séparément lorsque cette distinction est pertinente.
+
+Le projet adoptera des balises de provenance proportionnées : rédaction
+humaine (`H`), dictée transcrite (`D`), édition assistée (`E`),
+co-construction (`C`) ou génération IA (`G`). Ces codes décrivent la
+production du texte ou du livrable ; ils ne suffisent pas à attribuer
+l'origine intellectuelle. Les contributions de l'auteur, de l'IA et des
+sources externes seront donc indiquées séparément. Il ne s'agit pas de
+calculer un pourcentage de contribution humaine ou artificielle.
+
+Le cas de Tracassin lui-même devra être décrit avec cette distinction.
+L'auteur indique que des contenus et composants ont été générés par IA,
+mais que plusieurs orientations structurantes viennent de lui : le format
+des graphiques, l'intégration du Bitcoin, l'étude des ratios et le choix
+de mettre le code à disposition. Cette attribution constitue un premier
+repère méthodologique ; elle ne remplace pas un examen détaillé de chaque
+composant, qui pourra être réalisé progressivement.
+
+Les conventions, exemples de balises, règles de conservation des étapes
+significatives et principes de vérification sont détaillés dans l'annexe
+[**Méthodologie de traçabilité des contributions humaines et de l'IA**](methodologie-tracabilite.md).
+Cette annexe est évolutive et pourra être complétée au fil du travail.
+
 ## Principes à préserver
 
 - Accessibilité au plus grand nombre, sans présupposé de spécialisation.
